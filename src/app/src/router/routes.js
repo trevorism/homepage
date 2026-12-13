@@ -23,8 +23,8 @@ export const pageRoutes = [
         name: 'Splash',
         component: Splash,
         meta: {
-            title: 'Elegant software for startups | Trevorism',
-            description: 'Spend less time on spreadsheets and repetitive admin. We build the tools your business needs, and you own them. No vendor lock-in.'
+            title: 'Custom software your company owns | Trevorism',
+            description: "Custom software for small companies, built on a foundation that already runs: sign-in, payments, email, data and AI. You pay for what's unique, and you own it."
         }
     },
     {

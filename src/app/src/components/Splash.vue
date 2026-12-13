@@ -5,68 +5,60 @@
     <section class="glassBackground">
       <div class="container mx-auto px-6 py-16">
         <div class="max-w-2xl rounded-md bg-white/90 p-8 shadow">
-          <h1 class="text-4xl font-bold mb-4">Own Your Business Functions</h1>
+          <h1 class="text-4xl font-bold mb-4">Custom software your company owns</h1>
           <p class="text-lg mb-6">
-            Stop losing hours to manual work and tools that don't talk to each other. We build software
-            around how your business works, and it's yours: your data, your code, no lock-in.
+            Most business software needs the same foundation: sign-in, payments, email, data and AI. Ours is already built
+            and running in production, so you pay only for what's unique to your business. The finished software is yours:
+            your data, your code, no lock-in.
           </p>
           <div class="flex flex-wrap items-center gap-6">
             <va-button color="success" to="/assessment">Get a free assessment</va-button>
-            <a href="#how-it-works" class="underline">See how it works ↓</a>
+            <a href="#already-built" class="underline">See what's already built ↓</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="how-it-works" class="container mx-auto px-6 py-12">
-      <h2 class="text-2xl font-bold mb-6">How it works</h2>
-      <ol class="grid gap-6 md:grid-cols-3">
-        <li v-for="(step, index) in steps" :key="step.title" class="rounded-md border p-6">
-          <p class="text-sm font-bold text-slate-500 mb-2">Step {{ index + 1 }}</p>
-          <h3 class="text-lg font-bold mb-2">{{ step.title }}</h3>
-          <p>{{ step.detail }}</p>
+    <section id="already-built" class="container mx-auto px-6 py-12">
+      <h2 class="text-2xl font-bold mb-2">Already built, so you don't pay for it</h2>
+      <p class="mb-6">Your project starts with these in place and tested.</p>
+      <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <li v-for="capability in capabilities" :key="capability.title" class="rounded-md border p-6">
+          <h3 class="text-lg font-bold mb-2">{{ capability.title }}</h3>
+          <p>{{ capability.detail }}</p>
+          <router-link v-if="capability.link" :to="capability.link.to" class="underline">{{ capability.link.text }}</router-link>
         </li>
-      </ol>
+      </ul>
     </section>
 
     <section class="bg-slate-100">
       <div class="container mx-auto px-6 py-12">
-        <h2 class="text-2xl font-bold mb-6">What changes for you</h2>
-        <ul class="grid gap-6 md:grid-cols-2">
-          <li v-for="outcome in outcomes" :key="outcome.title">
-            <h3 class="text-lg font-bold mb-1">{{ outcome.title }}</h3>
-            <p>{{ outcome.detail }}</p>
+        <h2 class="text-2xl font-bold mb-6">How a project works</h2>
+        <ol class="grid gap-6 md:grid-cols-3">
+          <li v-for="(step, index) in steps" :key="step.title">
+            <p class="text-sm font-bold text-slate-500 mb-2">Step {{ index + 1 }}</p>
+            <h3 class="text-lg font-bold mb-2">{{ step.title }}</h3>
+            <p>{{ step.detail }}</p>
           </li>
-        </ul>
+        </ol>
       </div>
     </section>
 
     <section class="container mx-auto px-6 py-12">
-      <h2 class="text-2xl font-bold mb-6">AI that does the busywork</h2>
-      <ul class="grid gap-6 md:grid-cols-2 mb-4">
-        <li v-for="use in aiUses" :key="use.title">
-          <h3 class="text-lg font-bold mb-1">{{ use.title }}</h3>
-          <p>{{ use.detail }}</p>
+      <h2 class="text-2xl font-bold mb-6">Less risk than starting from scratch</h2>
+      <ul class="grid gap-6 md:grid-cols-2">
+        <li v-for="reason in reasons" :key="reason.title">
+          <h3 class="text-lg font-bold mb-1">{{ reason.title }}</h3>
+          <p>{{ reason.detail }}</p>
+          <router-link v-if="reason.link" :to="reason.link.to" class="underline">{{ reason.link.text }}</router-link>
         </li>
       </ul>
-      <router-link to="/ai" class="underline">How AI fits in</router-link>
     </section>
 
     <section class="bg-slate-100">
-      <div class="container mx-auto px-6 py-12">
-        <h2 class="text-2xl font-bold mb-4">Already running on Trevorism</h2>
-        <p class="mb-2">Several apps have been built using the platform capabilities. The Trevorism platform enables fast time to market for business applications.</p>
-        <router-link to="/apps" class="underline">See the apps</router-link>
-      </div>
-    </section>
-
-    <section>
       <div class="container mx-auto px-6 py-12 text-center">
-        <h2 class="text-2xl font-bold mb-4">Not sure what you need?</h2>
-        <p class="mb-6">
-          That's what the assessment is for. Tell us what slows you down and we'll tell you what we'd build, in writing,
-          for free.
-        </p>
+        <h2 class="text-2xl font-bold mb-4">Have a project in mind?</h2>
+        <p class="mb-6">Tell us what the software should do and we'll reply with a written plan, free.</p>
         <va-button color="success" to="/assessment">Get a free assessment</va-button>
       </div>
     </section>
@@ -76,52 +68,67 @@
 <script setup>
 import HeaderBar from '@trevorism/ui-header-bar';
 
-const steps = [
+const capabilities = [
   {
-    title: 'Determine business capabilities in need of automation',
-    detail: 'Tell us where the time goes: the spreadsheets, the copy and paste, the tasks you repeat every week. You get a written plan back, free.'
+    title: 'Sign-in and accounts',
+    detail: 'User accounts, password resets, roles and permissions, and separate workspaces for each customer or team.'
   },
   {
-    title: 'Customize Trevorism for you',
-    detail: 'Using platform tooling, we build a custom solution from already built enterprise functionality, hosted by us or, if you prefer, set up in your own cloud account.'
+    title: 'Payments',
+    detail: 'Card payments and checkout through Stripe.'
+  },
+  {
+    title: 'Email and alerts',
+    detail: 'Notifications to your customers, and alerts to you when a number crosses a line.'
+  },
+  {
+    title: 'Scheduled work',
+    detail: 'Jobs that run on their own, like nightly reports, reminders and cleanups.'
+  },
+  {
+    title: 'Data and files',
+    detail: 'Storage for records and files, reporting, and a full export whenever you ask.'
+  },
+  {
+    title: 'AI built in',
+    detail: 'Models that draft, summarize and sort, and a connection so your AI assistant can work with your software.',
+    link: { to: '/ai', text: 'How AI fits in' }
+  }
+]
+
+const steps = [
+  {
+    title: 'Tell us what you need',
+    detail: 'Describe the software and the problem it solves. You get a written plan back, free, then a fixed quote.'
+  },
+  {
+    title: 'We build what is unique',
+    detail: 'The foundation is done, so the time and budget go into the features only your business needs. Hosted by us, or in your own cloud account.'
   },
   {
     title: 'You own it',
-    detail: "The software and data are yours. Take control of what's been built and use us as support when needed."
+    detail: 'The software and data are yours. Run it yourself, or keep us on to support and extend it.'
   }
 ]
 
-const outcomes = [
+const reasons = [
   {
-    title: 'Hours back every week',
-    detail: 'The work you repeat by hand runs itself.'
+    title: 'Proven in production',
+    detail: 'The platform already runs about 40 services, with automated tests on every change and health monitoring around the clock.',
+    link: { to: '/apps', text: 'See apps running on it' }
   },
   {
-    title: 'Fewer subscriptions',
-    detail: 'One system replaces the patchwork of tools you pay for.'
+    title: 'Launch sooner',
+    detail: 'The groundwork every project needs is finished before yours starts.'
   },
   {
-    title: 'Your data, always',
-    detail: 'The software and everything in it belong to you.'
+    title: 'Gets better over time',
+    detail: 'As the platform gains new capabilities, your software can use them.'
   },
   {
-    title: 'Room to grow',
-    detail: 'Start with one task and add more as your business changes, without switching tools.'
-  },
-  {
-    title: 'Reliable from day one',
-    detail: 'The platform behind it already runs about 40 production services and is tested on every change.'
-  }
-]
-
-const aiUses = [
-  {
-    title: 'Answer and sort faster',
-    detail: 'Draft replies, summarize notes and sort incoming requests automatically.'
-  },
-  {
-    title: 'Ask your business anything',
-    detail: 'Connect your AI assistant and ask it to look up records, add new ones or run tasks, with only your permissions.'
+    title: 'No lock-in',
+    detail: 'Open source code, data that belongs to you, and the option to run it in your own cloud account.',
+    link: { to: '/no-lock-in', text: 'No lock-in' }
   }
 ]
 </script>
