@@ -68,19 +68,19 @@ const plans = [
     name: 'Free assessment',
     price: 'Free',
     time: 'A few days',
-    includes: 'A written plan for what to automate first'
+    includes: 'A written plan for your project'
   },
   {
     name: 'Starter',
     price: 'Fixed quote after the assessment',
     time: 'A month',
-    includes: 'Your first tasks automated, built around how you work'
+    includes: 'Your software, built on the platform around how you work'
   },
   {
     name: 'Grow',
     price: 'Monthly, based on what you need',
     time: 'Ongoing',
-    includes: 'New tools and improvements as your business changes, plus support'
+    includes: 'New features as your business changes, new platform capabilities, plus support'
   }
 ]
 
@@ -100,6 +100,10 @@ const faq = [
   {
     question: 'How much does it cost?',
     answer: 'It depends on what you need. After the free assessment we quote a fixed price for setup and a monthly plan that fits.'
+  },
+  {
+    question: 'Why not build it from scratch?',
+    answer: "You'd pay to rebuild sign-in, payments, email and data storage first. Here they're already built and tested, so your budget goes to what's unique to your business."
   },
   {
     question: 'Do I need a developer?',
