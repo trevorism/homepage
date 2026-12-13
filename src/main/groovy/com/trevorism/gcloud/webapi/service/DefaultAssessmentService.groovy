@@ -84,7 +84,7 @@ class DefaultAssessmentService implements AssessmentService {
                 "Business: ${request.business ?: 'not given'}",
                 "Team size: ${request.teamSize ?: 'not given'}",
                 "Tools they pay for: ${request.tools ?: 'not given'}",
-                "Task to stop doing by hand: ${request.task ?: 'not given'}",
+                "What the software should do: ${request.task ?: 'not given'}",
                 "Where it should run: ${request.hosting ?: 'not given'}",
                 "Request id: ${request.id}"
         ].join("\n")

@@ -31,7 +31,7 @@ const completeAnswers = {
   'Your name': 'Pat',
   Email: 'pat@example.com',
   'Business name and what it does': "Pat's Bakery",
-  "The one task you'd most like to stop doing by hand": 'Tracking wholesale orders',
+  'What should the software do?': 'Tracking wholesale orders',
   "Where you'd like it to run": 'hosted'
 }
 
@@ -52,7 +52,7 @@ describe('Assessment.vue', () => {
       'Business name and what it does',
       'Team size',
       'Tools you pay for today',
-      "The one task you'd most like to stop doing by hand",
+      'What should the software do?',
       "Where you'd like it to run"
     ])
   })

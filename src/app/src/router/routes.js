@@ -23,8 +23,8 @@ export const pageRoutes = [
         name: 'Splash',
         component: Splash,
         meta: {
-            title: 'Elegant software for startups | Trevorism',
-            description: 'Spend less time on spreadsheets and repetitive admin. We build the tools your business needs, and you own them. No vendor lock-in.'
+            title: 'Custom software your company owns | Trevorism',
+            description: "Custom software for small companies, built on a foundation that already runs: sign-in, payments, email, data and AI. You pay for what's unique, and you own it."
         }
     },
     {
@@ -33,7 +33,7 @@ export const pageRoutes = [
         component: Services,
         meta: {
             title: 'Services and pricing | Trevorism',
-            description: 'A free assessment, a fixed-price setup and a monthly plan to keep improving your tools, quoted to fit what your business needs. No lock-in.'
+            description: 'A free assessment, a fixed-price build and a monthly plan to keep improving your software, quoted to fit your project. No lock-in.'
         }
     },
     {
@@ -60,7 +60,7 @@ export const pageRoutes = [
         component: Assessment,
         meta: {
             title: 'Free software assessment for small businesses | Trevorism',
-            description: 'Tell us about your business and its pain points.'
+            description: 'Tell us about the software your business needs. We reply with a written plan, free.'
         }
     },
     {

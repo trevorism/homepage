@@ -18,7 +18,7 @@
         <va-textarea v-model="form.business" label="Business name and what it does" maxlength="500" autosize />
         <va-select v-model="form.teamSize" label="Team size" :options="teamSizes" text-by="label" value-by="value" />
         <va-textarea v-model="form.tools" label="Tools you pay for today" maxlength="2000" autosize />
-        <va-textarea v-model="form.task" label="The one task you'd most like to stop doing by hand" maxlength="2000" autosize />
+        <va-textarea v-model="form.task" label="What should the software do?" maxlength="2000" autosize />
         <va-select v-model="form.hosting" label="Where you'd like it to run" :options="hostingPreferences" text-by="label" value-by="value" />
         <div class="honeypot" aria-hidden="true">
           <label for="website">Website</label>
