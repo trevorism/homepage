@@ -2,7 +2,9 @@
   <div id="apps">
     <HeaderBar :local="true"></HeaderBar>
     <h1 class="text-3xl font-bold ml-4 mb-2">Apps</h1>
-    <p class="ml-4 mb-2">Everything here runs on the platform your business would get.</p>
+    <p class="ml-4 mb-2">
+      Everything here runs on the same platform as the APIs in the <router-link to="/docs" class="underline">docs</router-link>.
+    </p>
     <ul class="list-disc ml-10">
       <li>
         <va-chip class="w-1/6" flat href="https://active.project.trevorism.com">Service Registry</va-chip> View a list
@@ -42,8 +44,8 @@
     </ul>
 
     <p class="ml-4 mt-6 mb-2">
-      Want something like this for your business?
-      <router-link to="/assessment" class="underline">Get a free assessment</router-link>.
+      Want something like this built?
+      <router-link to="/work-with-me" class="underline">Work with me</router-link>.
     </p>
   </div>
 </template>

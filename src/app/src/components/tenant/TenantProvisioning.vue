@@ -14,8 +14,8 @@
         ready &mdash; you do not need to pay again or stay on this page.
       </p>
       <p class="mb-2 text-sm">
-        If you have not heard from us within an hour, get in touch from the
-        <router-link to="/contact">contact page</router-link> and quote request {{ requestId }}.
+        If you have not heard from us within an hour, get in touch through the
+        <router-link to="/work-with-me">contact form</router-link> and quote request {{ requestId }}.
       </p>
       <va-button color="primary" @click="$emit('retry')">Check again</va-button>
     </div>

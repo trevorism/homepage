@@ -26,6 +26,8 @@
   },
   "devDependencies": {
     "@rushstack/eslint-patch": "^1.16.1",
+    "@shikijs/markdown-it": "^4.6.1",
+    "@tailwindcss/typography": "^0.5.20",
     "@trevorism/vitest-test-result-events": "^2.0.0",
     "@vitejs/plugin-vue": "^6.0.10",
     "@vue/eslint-config-prettier": "^10.2.0",
@@ -34,8 +36,10 @@
     "eslint": "^10.14.0",
     "eslint-plugin-vue": "^10.12.0",
     "jsdom": "^30.1.3",
+    "markdown-it-anchor": "^10.1.0",
     "prettier": "^3.9.10",
     "tailwindcss": "^4.3.3",
+    "unplugin-vue-markdown": "^32.1.1",
     "vite": "^8.3.5",
     "vitest": "^5.0.5",
     "vue-cli-plugin-vuestic-ui": "~1.0.11"

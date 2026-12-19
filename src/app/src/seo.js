@@ -43,8 +43,13 @@ export function noindexHeadTags(title = SITE_NAME) {
   ].join('\n    ')
 }
 
+function sitemapEntry(route) {
+  const lastmod = route.meta?.updated ? `<lastmod>${route.meta.updated}</lastmod>` : ''
+  return `  <url><loc>${pageUrl(route.path)}</loc>${lastmod}</url>`
+}
+
 export function sitemap(routes) {
-  const urls = routes.map((route) => `  <url><loc>${pageUrl(route.path)}</loc></url>`)
+  const urls = routes.map(sitemapEntry)
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
