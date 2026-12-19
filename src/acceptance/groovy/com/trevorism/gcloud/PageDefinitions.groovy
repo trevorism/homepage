@@ -51,6 +51,10 @@ Then(~/^the page contains "([^"]*)"$/) { String text ->
     assert responseBody.contains(text)
 }
 
+Then(~/^the page does not contain "([^"]*)"$/) { String text ->
+    assert !responseBody.contains(text)
+}
+
 Then(~/^the page is canonical at "([^"]*)"$/) { String url ->
     assert responseBody.contains("<link rel=\"canonical\" href=\"${url}\">")
 }

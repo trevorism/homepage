@@ -2,134 +2,76 @@
   <div id="splash">
     <HeaderBar :local="true"></HeaderBar>
 
-    <section class="glassBackground">
-      <div class="container mx-auto px-6 py-16">
-        <div class="max-w-2xl rounded-md bg-white/90 p-8 shadow">
-          <h1 class="text-4xl font-bold mb-4">Custom software your company owns</h1>
-          <p class="text-lg mb-6">
-            Most business software needs the same foundation: sign-in, payments, email, data and AI. Ours is already built
-            and running in production, so you pay only for what's unique to your business. The finished software is yours:
-            your data, your code, no lock-in.
-          </p>
-          <div class="flex flex-wrap items-center gap-6">
-            <va-button color="success" to="/assessment">Get a free assessment</va-button>
-            <a href="#already-built" class="underline">See what's already built ↓</a>
-          </div>
-        </div>
+    <section class="container mx-auto px-6 py-14">
+      <h1 class="mb-4 text-4xl font-bold">Web APIs for tasks most apps need</h1>
+      <p class="mb-6 max-w-2xl text-lg">
+        Sign-in with roles and permissions, a separate tenant for each of your customers, and JSON storage you can
+        query. Each one is a small HTTP service I run in production. One token works across all of them, and every
+        service has an OpenAPI spec and its source on GitHub.
+      </p>
+      <div class="mb-10 flex flex-wrap items-center gap-6">
+        <va-button color="primary" to="/docs/quickstart">Quickstart</va-button>
+        <router-link to="/docs" class="underline">Read the docs</router-link>
+        <a href="https://github.com/trevorism" class="underline">Source on GitHub</a>
       </div>
+      <pre class="home-example overflow-x-auto rounded-md bg-slate-900 p-5 text-sm text-slate-100" v-pre><code>$ TOKEN=$(curl -s https://auth.trevorism.com/token \
+    -H 'Content-Type: application/json' \
+    -d '{"id":"you","password":"...","type":"user","tenantGuid":"your-tenant-id"}')
+
+$ curl -s https://datastore.data.trevorism.com/object/note \
+    -H "Authorization: Bearer $TOKEN" \
+    -H 'Content-Type: application/json' \
+    -d '{"text":"hello"}'
+{"id":5676458752851968,"text":"hello"}</code></pre>
     </section>
 
-    <section id="already-built" class="container mx-auto px-6 py-12">
-      <h2 class="text-2xl font-bold mb-2">Already built, so you don't pay for it</h2>
-      <p class="mb-6">Your project starts with these in place and tested.</p>
-      <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <li v-for="capability in capabilities" :key="capability.title" class="rounded-md border p-6">
-          <h3 class="text-lg font-bold mb-2">{{ capability.title }}</h3>
-          <p>{{ capability.detail }}</p>
-          <router-link v-if="capability.link" :to="capability.link.to" class="underline">{{ capability.link.text }}</router-link>
-        </li>
-      </ul>
+    <section class="container mx-auto px-6 pb-12">
+      <h2 class="mb-4 text-2xl font-bold">What do you need to do?</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-left">
+          <thead>
+            <tr>
+              <th class="border-b p-3">Task</th>
+              <th class="border-b p-3">First call</th>
+              <th class="border-b p-3"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="doc in tasks" :key="doc.path">
+              <td class="border-b p-3">{{ doc.task }}</td>
+              <td class="border-b p-3"><code class="text-sm">{{ doc.firstCall }}</code></td>
+              <td class="border-b p-3"><router-link :to="doc.path" class="underline">{{ doc.nav }} docs</router-link></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section class="bg-slate-100">
       <div class="container mx-auto px-6 py-12">
-        <h2 class="text-2xl font-bold mb-6">How a project works</h2>
-        <ol class="grid gap-6 md:grid-cols-3">
-          <li v-for="(step, index) in steps" :key="step.title">
-            <p class="text-sm font-bold text-slate-500 mb-2">Step {{ index + 1 }}</p>
-            <h3 class="text-lg font-bold mb-2">{{ step.title }}</h3>
-            <p>{{ step.detail }}</p>
+        <h2 class="mb-4 text-2xl font-bold">Check it yourself</h2>
+        <ul class="grid gap-3 md:grid-cols-2">
+          <li v-for="proof in proofs" :key="proof.href">
+            <a :href="proof.href" class="font-bold underline">{{ proof.title }}</a>
+            <span class="text-slate-600"> — {{ proof.detail }}</span>
           </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="container mx-auto px-6 py-12">
-      <h2 class="text-2xl font-bold mb-6">Less risk than starting from scratch</h2>
-      <ul class="grid gap-6 md:grid-cols-2">
-        <li v-for="reason in reasons" :key="reason.title">
-          <h3 class="text-lg font-bold mb-1">{{ reason.title }}</h3>
-          <p>{{ reason.detail }}</p>
-          <router-link v-if="reason.link" :to="reason.link.to" class="underline">{{ reason.link.text }}</router-link>
-        </li>
-      </ul>
-    </section>
-
-    <section class="bg-slate-100">
-      <div class="container mx-auto px-6 py-12 text-center">
-        <h2 class="text-2xl font-bold mb-4">Have a project in mind?</h2>
-        <p class="mb-6">Tell us what the software should do and we'll reply with a written plan, free.</p>
-        <va-button color="success" to="/assessment">Get a free assessment</va-button>
+        </ul>
       </div>
     </section>
   </div>
 </template>
 
 <script setup>
-import HeaderBar from '@trevorism/ui-header-bar';
+import HeaderBar from '@trevorism/ui-header-bar'
+import { docs } from '../docs.js'
 
-const capabilities = [
-  {
-    title: 'Sign-in and accounts',
-    detail: 'User accounts, password resets, roles and permissions, and separate workspaces for each customer or team.'
-  },
-  {
-    title: 'Payments',
-    detail: 'Card payments and checkout through Stripe.'
-  },
-  {
-    title: 'Email and alerts',
-    detail: 'Notifications to your customers, and alerts to you when a number crosses a line.'
-  },
-  {
-    title: 'Scheduled work',
-    detail: 'Jobs that run on their own, like nightly reports, reminders and cleanups.'
-  },
-  {
-    title: 'Data and files',
-    detail: 'Storage for records and files, reporting, and a full export whenever you ask.'
-  },
-  {
-    title: 'AI built in',
-    detail: 'Models that draft, summarize and sort, and a connection so your AI assistant can work with your software.',
-    link: { to: '/ai', text: 'How AI fits in' }
-  }
-]
+const tasks = docs.filter((doc) => doc.task)
 
-const steps = [
-  {
-    title: 'Tell us what you need',
-    detail: 'Describe the software and the problem it solves. You get a written plan back, free, then a fixed quote.'
-  },
-  {
-    title: 'We build what is unique',
-    detail: 'The foundation is done, so the time and budget go into the features only your business needs. Hosted by us, or in your own cloud account.'
-  },
-  {
-    title: 'You own it',
-    detail: 'The software and data are yours. Run it yourself, or keep us on to support and extend it.'
-  }
-]
-
-const reasons = [
-  {
-    title: 'Proven in production',
-    detail: 'The platform already runs about 40 services, with automated tests on every change and health monitoring around the clock.',
-    link: { to: '/apps', text: 'See apps running on it' }
-  },
-  {
-    title: 'Launch sooner',
-    detail: 'The groundwork every project needs is finished before yours starts.'
-  },
-  {
-    title: 'Gets better over time',
-    detail: 'As the platform gains new capabilities, your software can use them.'
-  },
-  {
-    title: 'No lock-in',
-    detail: 'Open source code, data that belongs to you, and the option to run it in your own cloud account.',
-    link: { to: '/no-lock-in', text: 'No lock-in' }
-  }
+const proofs = [
+  { title: 'Health dashboard', href: 'https://health-dash.testing.trevorism.com', detail: 'live status of every service' },
+  { title: 'Service registry', href: 'https://active.project.trevorism.com', detail: 'every service with a link to its source' },
+  { title: 'Source on GitHub', href: 'https://github.com/trevorism', detail: 'the code behind every API' },
+  { title: 'Apps', href: '/apps', detail: 'the tools I run on the same platform' }
 ]
 </script>
 
@@ -137,14 +79,4 @@ const reasons = [
 .va-dropdown__content{
   z-index: 1500;
 }
-</style>
-
-<style scoped>
-  .glassBackground {
-    background-color: #D9E7F2;
-    background-image: url("../assets/glassbuildingmed.jpg");
-    background-repeat: no-repeat;
-    background-position: right;
-    background-size: cover;
-  }
 </style>
