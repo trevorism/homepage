@@ -34,4 +34,10 @@ describe('seo', () => {
     expect(xml).toContain('<loc>https://www.trevorism.com/</loc>')
     expect(xml).toContain('<loc>https://www.trevorism.com/docs</loc>')
   })
+
+  it('dates the pages that say when they last changed', () => {
+    const xml = sitemap([{ path: '/docs/auth', meta: { updated: '2026-12-18' } }, { path: '/' }])
+    expect(xml).toContain('<url><loc>https://www.trevorism.com/docs/auth</loc><lastmod>2026-12-18</lastmod></url>')
+    expect(xml).toContain('<url><loc>https://www.trevorism.com/</loc></url>')
+  })
 })

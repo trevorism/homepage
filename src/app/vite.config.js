@@ -1,9 +1,21 @@
 import {defineConfig} from 'vite'
 import vue from '@vitejs/plugin-vue'
 import tailwindcss from "@tailwindcss/vite";
+import Markdown from 'unplugin-vue-markdown/vite'
+import shiki from '@shikijs/markdown-it'
+import anchor from 'markdown-it-anchor'
 
 export default defineConfig({
-    plugins: [tailwindcss(), vue()],
+    plugins: [
+        tailwindcss(),
+        Markdown({
+            async markdownItSetup(md) {
+                md.use(anchor, { permalink: anchor.permalink.headerLink() })
+                md.use(await shiki({ theme: 'github-light' }))
+            }
+        }),
+        vue({ include: [/\.vue$/, /\.md$/] })
+    ],
     ssr: {
         noExternal: ['vue3-click-away']
     },

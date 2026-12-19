@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import router from '../src/router/index.js'
 import { pageRoutes } from '../src/router/routes.js'
+import { docs } from '../src/docs.js'
 
 const SEARCH_SNIPPET_LENGTH = 160
 
@@ -38,14 +39,29 @@ describe('router', () => {
   })
 
   it('leaves the public pages open', () => {
-    for (const path of ['/', '/register', '/services', '/no-lock-in', '/ai', '/assessment', '/about', '/apps', '/logout']) {
+    for (const path of ['/', '/register', '/docs', '/docs/architecture', '/docs/quickstart', '/pricing', '/work-with-me', '/about', '/sponsor', '/apps', '/logout']) {
       expect(router.resolve(path).meta.requiresAuth, path).toBeUndefined()
     }
   })
 
-  it('sends the retired contact page to the assessment', async () => {
-    await router.push('/contact')
-    expect(router.currentRoute.value.path).toBe('/assessment')
+  it('sends retired pages to the pages that replaced them', async () => {
+    const replacements = {
+      '/contact': '/work-with-me',
+      '/assessment': '/work-with-me',
+      '/services': '/pricing',
+      '/no-lock-in': '/docs',
+      '/ai': '/docs'
+    }
+    for (const [retired, replacement] of Object.entries(replacements)) {
+      await router.push(retired)
+      expect(router.currentRoute.value.path, retired).toBe(replacement)
+    }
+  })
+
+  it('gives every docs page a route of its own', () => {
+    for (const doc of docs) {
+      expect(router.resolve(doc.path).name, doc.path).not.toBe('NotFound')
+    }
   })
 
   it('gives every indexed page a title and a description that fits a search snippet', () => {
@@ -56,12 +72,18 @@ describe('router', () => {
     }
   })
 
+  it('serves every article from the articles list', () => {
+    for (const path of ['/articles/production', '/articles/prototype', '/articles/improvement', '/articles/trends']) {
+      expect(router.resolve(path).name, path).not.toBe('NotFound')
+    }
+  })
+
   it('shows the not found page for unknown nested paths', () => {
     expect(router.resolve('/articles/missing').name).toBe('NotFound')
   })
 
   it('titles the browser tab after the page it navigates to', async () => {
     await router.push('/docs')
-    expect(document.title).toBe('Documentation | Trevorism')
+    expect(document.title).toBe('Trevorism docs: a reference platform for sign-in, tenants and data')
   })
 })

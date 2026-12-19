@@ -2,149 +2,75 @@
   <div id="splash">
     <HeaderBar :local="true"></HeaderBar>
 
-    <section class="glassBackground">
-      <div class="container mx-auto px-6 py-16">
-        <div class="max-w-2xl rounded-md bg-white/90 p-8 shadow">
-          <h1 class="text-4xl font-bold mb-4">Custom software your company owns</h1>
-          <p class="text-lg mb-6">
-            Most business software needs the same foundation: sign-in, payments, email, data and AI. Ours is already built
-            and running in production, so you pay only for what's unique to your business. The finished software is yours:
-            your data, your code, no lock-in.
-          </p>
-          <div class="flex flex-wrap items-center gap-6">
-            <va-button color="success" to="/assessment">Get a free assessment</va-button>
-            <a href="#already-built" class="underline">See what's already built ↓</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <PageHero
+      eyebrow="A live reference implementation"
+      title="The foundation every app needs"
+      tagline="Pluggable microservices that bring enterprise functionality to small businesses and creators. In production since 2017, with all of the source on GitHub."
+      :image="glassBuilding"
+    >
+      <router-link to="/docs" class="hero-primary button-primary">Explore the docs</router-link>
+      <a :href="SOURCE_URL" class="button-secondary">Source on GitHub</a>
+    </PageHero>
 
-    <section id="already-built" class="container mx-auto px-6 py-12">
-      <h2 class="text-2xl font-bold mb-2">Already built, so you don't pay for it</h2>
-      <p class="mb-6">Your project starts with these in place and tested.</p>
-      <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <li v-for="capability in capabilities" :key="capability.title" class="rounded-md border p-6">
-          <h3 class="text-lg font-bold mb-2">{{ capability.title }}</h3>
-          <p>{{ capability.detail }}</p>
-          <router-link v-if="capability.link" :to="capability.link.to" class="underline">{{ capability.link.text }}</router-link>
+    <section class="services container mx-auto px-6 py-14 sm:py-20">
+      <p class="section-eyebrow">The platform</p>
+      <h2 class="section-title mb-3">A microservice architecture</h2>
+      <p class="mb-10 max-w-2xl text-lg text-slate-600">
+        Each capability is an independent service with its own API and deployment, secured by the same JWT. Plug in the
+        ones you need.
+      </p>
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <li v-for="service in services" :key="service.name">
+          <router-link :to="service.to" class="service block h-full rounded-lg border border-slate-200 p-5 shadow-sm transition hover:border-sky-400 hover:shadow">
+            <h3 class="mb-1 text-lg font-bold text-slate-900">{{ service.name }}</h3>
+            <p class="text-slate-600">{{ service.summary }}</p>
+          </router-link>
         </li>
       </ul>
     </section>
 
-    <section class="bg-slate-100">
-      <div class="container mx-auto px-6 py-12">
-        <h2 class="text-2xl font-bold mb-6">How a project works</h2>
-        <ol class="grid gap-6 md:grid-cols-3">
-          <li v-for="(step, index) in steps" :key="step.title">
-            <p class="text-sm font-bold text-slate-500 mb-2">Step {{ index + 1 }}</p>
-            <h3 class="text-lg font-bold mb-2">{{ step.title }}</h3>
-            <p>{{ step.detail }}</p>
-          </li>
-        </ol>
+    <section class="built relative isolate overflow-hidden bg-slate-950 text-white">
+      <img
+        :src="puzzle.src"
+        :srcset="puzzle.srcset"
+        sizes="100vw"
+        alt=""
+        loading="lazy"
+        class="absolute inset-0 -z-20 h-full w-full object-cover opacity-40"
+      />
+      <div class="absolute inset-0 -z-10 bg-linear-to-b from-slate-950/80 to-slate-950/95"></div>
+      <div class="container mx-auto px-6 py-14 sm:py-20">
+        <h2 class="mb-4 max-w-2xl text-2xl font-bold leading-tight sm:text-3xl">How it’s built</h2>
+        <p class="mb-6 max-w-2xl text-lg text-slate-300">
+          Services share a template, a security library and a deployment pipeline. Each pull request is tested in its own
+          environment before it reaches production.
+        </p>
+        <p class="mb-8 text-sm text-slate-400">{{ stack.join(' · ') }}</p>
+        <router-link to="/docs/architecture" class="font-semibold text-sky-300 hover:underline">Read the architecture →</router-link>
       </div>
     </section>
 
-    <section class="container mx-auto px-6 py-12">
-      <h2 class="text-2xl font-bold mb-6">Less risk than starting from scratch</h2>
-      <ul class="grid gap-6 md:grid-cols-2">
-        <li v-for="reason in reasons" :key="reason.title">
-          <h3 class="text-lg font-bold mb-1">{{ reason.title }}</h3>
-          <p>{{ reason.detail }}</p>
-          <router-link v-if="reason.link" :to="reason.link.to" class="underline">{{ reason.link.text }}</router-link>
+    <section class="paths container mx-auto px-6 py-14 sm:py-20">
+      <ul class="grid gap-6 md:grid-cols-3">
+        <li v-for="path in paths" :key="path.name" class="path flex flex-col rounded-lg border border-slate-200 p-6">
+          <h2 class="mb-2 text-xl font-bold text-slate-900">{{ path.name }}</h2>
+          <p class="mb-6 flex-1 text-slate-600">{{ path.summary }}</p>
+          <router-link :to="path.to" class="button-outline">{{ path.action }}</router-link>
         </li>
       </ul>
-    </section>
-
-    <section class="bg-slate-100">
-      <div class="container mx-auto px-6 py-12 text-center">
-        <h2 class="text-2xl font-bold mb-4">Have a project in mind?</h2>
-        <p class="mb-6">Tell us what the software should do and we'll reply with a written plan, free.</p>
-        <va-button color="success" to="/assessment">Get a free assessment</va-button>
-      </div>
     </section>
   </div>
 </template>
 
 <script setup>
-import HeaderBar from '@trevorism/ui-header-bar';
-
-const capabilities = [
-  {
-    title: 'Sign-in and accounts',
-    detail: 'User accounts, password resets, roles and permissions, and separate workspaces for each customer or team.'
-  },
-  {
-    title: 'Payments',
-    detail: 'Card payments and checkout through Stripe.'
-  },
-  {
-    title: 'Email and alerts',
-    detail: 'Notifications to your customers, and alerts to you when a number crosses a line.'
-  },
-  {
-    title: 'Scheduled work',
-    detail: 'Jobs that run on their own, like nightly reports, reminders and cleanups.'
-  },
-  {
-    title: 'Data and files',
-    detail: 'Storage for records and files, reporting, and a full export whenever you ask.'
-  },
-  {
-    title: 'AI built in',
-    detail: 'Models that draft, summarize and sort, and a connection so your AI assistant can work with your software.',
-    link: { to: '/ai', text: 'How AI fits in' }
-  }
-]
-
-const steps = [
-  {
-    title: 'Tell us what you need',
-    detail: 'Describe the software and the problem it solves. You get a written plan back, free, then a fixed quote.'
-  },
-  {
-    title: 'We build what is unique',
-    detail: 'The foundation is done, so the time and budget go into the features only your business needs. Hosted by us, or in your own cloud account.'
-  },
-  {
-    title: 'You own it',
-    detail: 'The software and data are yours. Run it yourself, or keep us on to support and extend it.'
-  }
-]
-
-const reasons = [
-  {
-    title: 'Proven in production',
-    detail: 'The platform already runs about 40 services, with automated tests on every change and health monitoring around the clock.',
-    link: { to: '/apps', text: 'See apps running on it' }
-  },
-  {
-    title: 'Launch sooner',
-    detail: 'The groundwork every project needs is finished before yours starts.'
-  },
-  {
-    title: 'Gets better over time',
-    detail: 'As the platform gains new capabilities, your software can use them.'
-  },
-  {
-    title: 'No lock-in',
-    detail: 'Open source code, data that belongs to you, and the option to run it in your own cloud account.',
-    link: { to: '/no-lock-in', text: 'No lock-in' }
-  }
-]
+import HeaderBar from '@trevorism/ui-header-bar'
+import PageHero from './PageHero.vue'
+import { glassBuilding, puzzle } from '../images.js'
+import { paths, services, stack, SOURCE_URL } from '../platform.js'
 </script>
 
 <style>
 .va-dropdown__content{
   z-index: 1500;
 }
-</style>
-
-<style scoped>
-  .glassBackground {
-    background-color: #D9E7F2;
-    background-image: url("../assets/glassbuildingmed.jpg");
-    background-repeat: no-repeat;
-    background-position: right;
-    background-size: cover;
-  }
 </style>

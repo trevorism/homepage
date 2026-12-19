@@ -1,32 +1,36 @@
 <template>
-  <div id="assessment">
+  <div id="work-with-me">
     <HeaderBar :local="true"></HeaderBar>
-    <div class="container mx-auto max-w-2xl px-6 py-10">
-      <h1 class="text-3xl font-bold mb-2">Get a free assessment</h1>
-      <p class="mb-8">
-        Takes about five minutes. We reply within a week with a written plan. Only your email is required; the more you
-        share, the better the plan.
+
+    <PageHero
+      compact
+      eyebrow="Work with me"
+      title="Have it built on a platform that already runs"
+      tagline="The foundation is already live, so the work goes into what is specific to your project."
+      :image="glassBuilding"
+    ></PageHero>
+
+    <div class="container mx-auto max-w-2xl px-6 py-12">
+      <p class="mb-8 text-lg text-slate-700">
+        Tell me what it should do. I read every request and reply by email. Only your email is required.
       </p>
 
-      <p v-if="submitted" class="assessment-thanks rounded-md bg-green-50 p-6 text-lg">
-        Thanks. We'll read this personally and reply within a week.
+      <p v-if="submitted" class="work-with-me-thanks rounded-md bg-green-50 p-6 text-lg">
+        Thanks. I'll read this and reply by email.
       </p>
 
       <form v-else class="flex flex-col gap-6" novalidate @submit.prevent="submit">
         <va-input v-model="form.email" type="email" label="Email" maxlength="254" />
         <va-input v-model="form.name" label="Your name" maxlength="100" />
-        <va-textarea v-model="form.business" label="Business name and what it does" maxlength="500" autosize />
-        <va-select v-model="form.teamSize" label="Team size" :options="teamSizes" text-by="label" value-by="value" />
-        <va-textarea v-model="form.tools" label="Tools you pay for today" maxlength="2000" autosize />
-        <va-textarea v-model="form.task" label="What should the software do?" maxlength="2000" autosize />
-        <va-select v-model="form.hosting" label="Where you'd like it to run" :options="hostingPreferences" text-by="label" value-by="value" />
+        <va-input v-model="form.business" label="Company or project" maxlength="500" />
+        <va-textarea v-model="form.task" label="What do you want built?" maxlength="2000" autosize />
         <div class="honeypot" aria-hidden="true">
           <label for="website">Website</label>
           <input id="website" v-model="form.website" type="text" name="website" tabindex="-1" autocomplete="off" />
         </div>
         <va-alert v-if="errorMessage" color="danger">{{ errorMessage }}</va-alert>
         <div>
-          <va-button color="success" :disabled="submitting" @click="submit">Get my free assessment</va-button>
+          <va-button color="primary" :disabled="submitting" @click="submit">Send</va-button>
         </div>
       </form>
     </div>
@@ -37,21 +41,10 @@
 import { reactive, ref } from 'vue'
 import axios from 'axios'
 import HeaderBar from '@trevorism/ui-header-bar'
+import PageHero from './PageHero.vue'
+import { glassBuilding } from '../images.js'
 
-const teamSizes = [
-  { value: '1-5', label: '1 to 5' },
-  { value: '6-20', label: '6 to 20' },
-  { value: '21-50', label: '21 to 50' },
-  { value: '50+', label: '50+' }
-]
-
-const hostingPreferences = [
-  { value: 'hosted', label: 'Hosted by us' },
-  { value: 'own-account', label: 'In my own cloud account' },
-  { value: 'not-sure', label: 'Not sure' }
-]
-
-const INVALID_EMAIL_MESSAGE = 'Please add a valid email so we can reply.'
+const INVALID_EMAIL_MESSAGE = 'Please add a valid email so I can reply.'
 const RESPONSE_MESSAGES = {
   400: INVALID_EMAIL_MESSAGE,
   429: 'Too many requests from your network. Please try again in an hour.'
@@ -59,7 +52,7 @@ const RESPONSE_MESSAGES = {
 const FALLBACK_MESSAGE = 'Something went wrong. Please email feedback@trevorism.com instead.'
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-const form = reactive({ name: '', email: '', business: '', teamSize: '', tools: '', task: '', hosting: '', website: '' })
+const form = reactive({ name: '', email: '', business: '', task: '', website: '' })
 const submitting = ref(false)
 const submitted = ref(false)
 const errorMessage = ref('')

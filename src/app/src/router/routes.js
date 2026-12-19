@@ -4,18 +4,40 @@ import Account from "../components/Account.vue";
 import ChangePassword from "../components/ChangePassword.vue";
 import Register from "../components/Register.vue";
 import Apps from "../components/Apps.vue";
-import Services from "../components/Services.vue";
-import NoLockIn from "../components/NoLockIn.vue";
-import AiBuiltIn from "../components/AiBuiltIn.vue";
-import Assessment from "../components/Assessment.vue";
+import Pricing from "../components/Pricing.vue";
+import WorkWithMe from "../components/WorkWithMe.vue";
+import Sponsor from "../components/Sponsor.vue";
 import About from "../components/About.vue";
+import DocsPage from "../components/DocsPage.vue";
 import Prototype from "../components/articles/Prototype.vue";
 import Trends from "../components/articles/Trends.vue";
 import Production from "../components/articles/Production.vue";
 import Improvement from "../components/articles/Improvement.vue";
 import Tenant from "../components/Tenant.vue";
 import NotFound from "../components/NotFound.vue";
-import LayoutCaller from "../components/layout/layout-caller.vue";
+import { docs } from '../docs.js'
+import { articles } from '../articles.js'
+
+const articleComponents = { production: Production, prototype: Prototype, improvement: Improvement, trends: Trends }
+
+const articleRoutes = articles.map((article) => ({
+    path: article.path,
+    name: article.name,
+    component: articleComponents[article.name],
+    meta: { title: `${article.title} | Trevorism`, description: article.description }
+}))
+
+const docRoutes = docs.map((doc) => ({
+    path: doc.path,
+    name: doc.slug === 'index' ? 'docs' : `docs-${doc.slug}`,
+    component: DocsPage,
+    props: { doc },
+    meta: {
+        title: doc.metaTitle ?? `${doc.title} | Trevorism Docs`,
+        description: doc.description,
+        updated: doc.updated
+    }
+}))
 
 export const pageRoutes = [
     {
@@ -23,44 +45,18 @@ export const pageRoutes = [
         name: 'Splash',
         component: Splash,
         meta: {
-            title: 'Custom software your company owns | Trevorism',
-            description: "Custom software for small companies, built on a foundation that already runs: sign-in, payments, email, data and AI. You pay for what's unique, and you own it."
+            title: 'Trevorism | A reference microservice platform, live since 2017',
+            description: 'A live reference microservice platform with pluggable enterprise functionality for small businesses and creators. In production since 2017.'
         }
     },
+    ...docRoutes,
     {
-        path: '/services',
-        name: 'Services',
-        component: Services,
+        path: '/pricing',
+        name: 'Pricing',
+        component: Pricing,
         meta: {
-            title: 'Services and pricing | Trevorism',
-            description: 'A free assessment, a fixed-price build and a monthly plan to keep improving your software, quoted to fit your project. No lock-in.'
-        }
-    },
-    {
-        path: '/no-lock-in',
-        name: 'NoLockIn',
-        component: NoLockIn,
-        meta: {
-            title: 'No vendor lock-in | Trevorism',
-            description: 'Open source code, and software and data that belong to you.'
-        }
-    },
-    {
-        path: '/ai',
-        name: 'AiBuiltIn',
-        component: AiBuiltIn,
-        meta: {
-            title: 'AI built in | Trevorism',
-            description: 'Let AI draft replies, summarize notes and sort requests, and connect your AI assistant to your business through MCP.'
-        }
-    },
-    {
-        path: '/assessment',
-        name: 'Assessment',
-        component: Assessment,
-        meta: {
-            title: 'Free software assessment for small businesses | Trevorism',
-            description: 'Tell us about the software your business needs. We reply with a written plan, free.'
+            title: 'Pricing | Trevorism',
+            description: 'Reading the platform and its source is free. A tenant of your own on the live platform is $10 a month. Custom work is quoted.'
         }
     },
     {
@@ -69,7 +65,25 @@ export const pageRoutes = [
         component: About,
         meta: {
             title: 'About Trevor | Trevorism',
-            description: 'A software engineer who builds and runs the Trevorism platform and sets small businesses up on it.'
+            description: 'Trevor builds and runs Trevorism, a reference microservice platform in production since 2017, with all of its source on GitHub.'
+        }
+    },
+    {
+        path: '/work-with-me',
+        name: 'WorkWithMe',
+        component: WorkWithMe,
+        meta: {
+            title: 'Work with me | Trevorism',
+            description: 'Want software built on the Trevorism platform? Tell me what it should do and I will reply by email.'
+        }
+    },
+    {
+        path: '/sponsor',
+        name: 'Sponsor',
+        component: Sponsor,
+        meta: {
+            title: 'Sponsor Trevorism | Trevorism',
+            description: 'Help pay for the Trevorism platform with a one-time payment through Stripe.'
         }
     },
     {
@@ -77,55 +91,11 @@ export const pageRoutes = [
         name: 'Apps',
         component: Apps,
         meta: {
-            title: 'Apps running on Trevorism | Trevorism',
-            description: 'Real tools running on the Trevorism platform today, from goal tracking to changelogs and timelines. The same platform your business would run on.'
+            title: 'Apps built on Trevorism | Trevorism',
+            description: 'Apps running on Trevorism, from goal tracking and timelines to image sharing, and the dashboards that watch the platform.'
         }
     },
-    {
-        path: '/docs',
-        name: 'docs',
-        component: LayoutCaller,
-        meta: {
-            title: 'Documentation | Trevorism',
-            description: 'How the Trevorism platform works: its auth, data, action and testing services, the technology choices behind them, and links to each API and its source code.'
-        }
-    },
-    {
-        path: '/articles/prototype',
-        name: 'prototype',
-        component: Prototype,
-        meta: {
-            title: 'Prototype Driven Development | Trevorism',
-            description: 'When a feature needs a complex change or new libraries, coding first, in a specific way, pays off. An introduction to prototype driven development.'
-        }
-    },
-    {
-        path: '/articles/trends',
-        name: 'trends',
-        component: Trends,
-        meta: {
-            title: 'Technology Trends | Trevorism',
-            description: 'Computing power grows exponentially, software gets smaller and more distributed, and machines talk to machines. What that means for the software we build.'
-        }
-    },
-    {
-        path: '/articles/production',
-        name: 'production',
-        component: Production,
-        meta: {
-            title: 'Productionalized Web Service | Trevorism',
-            description: 'What a complete, production-ready web service looks like: HTTPS, automated tests, continuous integration, zero-downtime deploys, monitoring and security.'
-        }
-    },
-    {
-        path: '/articles/improvement',
-        name: 'improvement',
-        component: Improvement,
-        meta: {
-            title: 'Scientific Improvement | Trevorism',
-            description: 'A framework for sustained improvement, borrowed from the scientific method and software engineering, that works for individuals and scales to whole teams.'
-        }
-    }
+    ...articleRoutes
 ]
 
 export const appRoutes = [
@@ -160,10 +130,11 @@ export const appRoutes = [
 ]
 
 export const redirectRoutes = [
-    {
-        path: '/contact',
-        redirect: '/assessment'
-    }
+    { path: '/contact', redirect: '/work-with-me' },
+    { path: '/assessment', redirect: '/work-with-me' },
+    { path: '/services', redirect: '/pricing' },
+    { path: '/no-lock-in', redirect: '/docs' },
+    { path: '/ai', redirect: '/docs' }
 ]
 
 export const notFoundRoute = {
