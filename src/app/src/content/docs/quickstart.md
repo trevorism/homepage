@@ -4,7 +4,7 @@ nav: Quickstart
 section: Start here
 order: 2
 description: Go from no account to a stored JSON record. Create a tenant, sign in to it with one request, and use the token to save a record and read it back.
-updated: "2026-12-18"
+updated: "2026-12-19"
 ---
 
 This page takes you from no account to a record stored in a tenant of your own. You need an email address, a card for
@@ -18,8 +18,7 @@ account to create and pay for a tenant. Your apps never use it.
 ## Create a tenant
 
 Sign in, open [/tenant](/tenant) and choose a name. A domain is optional. The page reserves the name, sends you to a
-checkout page for the subscription, and creates the tenant once the payment goes through. [Pricing](/pricing) has the
-price.
+checkout page for the subscription ([$10 a month](/pricing)), and creates the tenant once the payment goes through.
 
 When it's done, you have the two values every request below needs:
 
@@ -45,10 +44,9 @@ echo "$TOKEN"
 eyJ...
 ```
 
-The response is the token itself, as plain text. It lasts 15 minutes. Leave out `"type":"user"` and auth reads the id
-as an app's client id, so the request fails with `400`, just as a wrong password does. Leave out `tenantGuid` and auth
-looks on trevorism.com instead, where your username belongs to your trevorism.com account. Records stored with that
-account's token don't go to your tenant. Auth: [Swagger](https://auth.trevorism.com/help),
+The response is the token as plain text, valid for 15 minutes. Without `"type":"user"`, auth treats the id as an app's
+client id and answers `400`, as it does for a wrong password. Without `tenantGuid`, auth signs in your trevorism.com
+account instead, and records stored with that token don't go to your tenant. Auth: [Swagger](https://auth.trevorism.com/help),
 [source on GitHub](https://github.com/trevorism/auth-provider).
 
 ## Store a record

@@ -6,7 +6,7 @@
       compact
       eyebrow="Work with me"
       title="Have it built on a platform that already runs"
-      tagline="Sign-in, tenants, data, schedules and deployment are already live, so the work goes into what is specific to your project."
+      tagline="The foundation is already live, so the work goes into what is specific to your project."
       :image="glassBuilding"
     ></PageHero>
 

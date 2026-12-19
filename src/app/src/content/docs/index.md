@@ -8,18 +8,16 @@ description: How the Trevorism platform is built, and how to call its sign-in, t
 updated: "2026-12-19"
 ---
 
-Trevorism is a live reference implementation of a microservice platform that brings pluggable enterprise
-functionality to small businesses and creators. Sign-in, tenants, data, events, schedules, testing and deployment are
-each a separate service. The platform has run in production since 2017, and every service publishes an OpenAPI spec
-and has its source on GitHub.
+Trevorism is a microservice platform that brings pluggable enterprise functionality to small businesses and
+creators. Sign-in, tenants, data, events, schedules, testing and deployment are each a separate service. It has run in
+production since 2017, and each service publishes an OpenAPI spec and its source on GitHub.
 
-These docs serve two kinds of reader. If you want to see how a production platform fits together, start with the
-architecture. If you want to call it from your own app, start with the quickstart.
+To see how the platform fits together, start with the architecture. To call it from your app, start with the
+quickstart.
 
 ## Study the platform
 
-- [Architecture](/docs/architecture): the services, what every service has in common, and the pipeline each change
-  goes through on its way to production.
+- [Architecture](/docs/architecture): the services, what they share, and the path from pull request to production.
 - [Concepts](/docs/concepts): tokens, roles, permissions and tenants, and the code that checks each one.
 
 ## Build on it
@@ -30,8 +28,7 @@ architecture. If you want to call it from your own app, start with the quickstar
 - [Tenants](/docs/tenants): give your app its own users and its own data, apart from every other tenant.
 - [Data](/docs/data): store JSON records, then read, replace, filter, sort and page through them.
 
-The other services are live and their source is public. Each gets a page here once I've checked that it keeps tenants
-apart.
+The other services are live and their source is public. Each gets a page once I've confirmed it keeps tenants apart.
 
 ## How every service behaves
 

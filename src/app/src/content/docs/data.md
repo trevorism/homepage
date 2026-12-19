@@ -4,7 +4,7 @@ nav: Data
 section: Tasks
 order: 6
 description: Create, read, replace and delete JSON records by kind, then filter, sort and page through them. The tenant in your token decides which records you see.
-updated: "2026-12-18"
+updated: "2026-12-19"
 services:
   - name: Storage
     baseUrl: https://datastore.data.trevorism.com
@@ -20,11 +20,6 @@ The storage service keeps JSON records for you. You choose a kind, such as `note
 gets a numeric `id`, and you can read, replace or delete it, or filter, sort and page through the kind. The tenant in
 your token decides which records you see. Storage: [Swagger](https://datastore.data.trevorism.com/help),
 [source on GitHub](https://github.com/trevorism/datastore).
-
-`https://data.trevorism.com` takes the same `/object` requests and passes them on to the storage service with your
-token. It reports a missing record as `500` instead of `404`, and its `/filter`, `/sort` and `/page` routes take a
-different body, so I document the storage service directly. Data: [Swagger](https://data.trevorism.com/help),
-[source on GitHub](https://github.com/trevorism/data).
 
 ## Create a record
 
@@ -139,6 +134,8 @@ Tokens from accounts on trevorism.com itself have no tenant, and their records s
 ## Limits
 
 - One person builds and runs these services, and there is no SLA. The first request after an idle period can be slow.
+- `https://data.trevorism.com` forwards the same `/object` requests to the storage service, but reports a missing
+  record as `500` and takes different `/filter`, `/sort` and `/page` bodies. These docs call the storage service directly.
 - A browser page on your own domain can't call the storage service, because it sends no CORS headers. Call it from your
   server.
 - A request can filter, sort or page, but not two of those at once.

@@ -92,7 +92,7 @@ export const pageRoutes = [
         component: Apps,
         meta: {
             title: 'Apps built on Trevorism | Trevorism',
-            description: 'Apps that run on the Trevorism platform, from goal tracking and timelines to image sharing, plus the dashboards that watch the platform itself.'
+            description: 'Apps running on Trevorism, from goal tracking and timelines to image sharing, and the dashboards that watch the platform.'
         }
     },
     ...articleRoutes

@@ -7,9 +7,8 @@ description: The services behind Trevorism, what every service has in common, ho
 updated: "2026-12-19"
 ---
 
-Trevorism is a set of microservices, each in its own repository, that together make a platform. Every service is
-built the same way, secured the same way and shipped through the same pipeline. This page walks through each of those,
-with links to the code.
+Trevorism is a set of microservices, each in its own repository. They share a template, a security library and a
+deployment pipeline. This page covers each, with links to the code.
 
 ## The services
 
@@ -30,7 +29,7 @@ The full list, with each service's URL and source, comes from the registry, whic
 curl -s https://active.project.trevorism.com/api/active/service
 ```
 
-## What every service has in common
+## What the services share
 
 New services start from [template-webapi](https://github.com/trevorism/template-webapi), a Groovy service on Micronaut
 that deploys to Google App Engine. A service with a browser front end adds a Vue app under `src/app`, from
@@ -46,7 +45,7 @@ src/acceptance/groovy/com/trevorism/gcloud/      Cucumber step definitions
 src/app/                                         Vue front end, when there is one
 ```
 
-Every service built from the template answers the same three routes:
+Services built from the template answer three routes:
 
 | Route | Answer |
 |---|---|
@@ -56,8 +55,8 @@ Every service built from the template answers the same three routes:
 
 ## How requests are secured
 
-[Auth](/docs/auth) issues a signed JWT that carries an account's role, permissions and tenant. Every service checks
-it with the same library,
+[Auth](/docs/auth) issues a signed JWT that carries an account's role, permissions and tenant. Each service checks
+it with one library,
 [micronaut-security-utils](https://github.com/trevorism/micronaut-security-utils). A route states what it needs in one
 annotation. This is datastore's route for creating a record
 ([source on GitHub](https://github.com/trevorism/datastore/blob/master/src/main/groovy/com/trevorism/gcloud/webapi/controller/ObjectController.groovy)):
@@ -73,8 +72,8 @@ Map<String, Object> create(String kind, @Body Map<String, Object> data) {
 A route without `@Secure` is public, so every new route needs a decision. [Concepts](/docs/concepts) explains the roles
 and permission letters and the order the checks run in.
 
-When one service calls another, it signs in as an app with its own client id and secret and sends that token.
-[secure-http-utils](https://github.com/trevorism/secure-http-utils) handles getting and attaching the token. Browser
+A service calling another signs in as an app with its own client id and secret.
+[secure-http-utils](https://github.com/trevorism/secure-http-utils) gets and attaches that token. Browser
 front ends keep the token out of JavaScript: [ui-auth](https://github.com/trevorism/ui-auth) talks only to the app's own
 backend, which holds the session.
 
@@ -83,9 +82,8 @@ backend, which holds the session.
 One set of shared GitHub Actions workflows,
 [actions-workflows](https://github.com/trevorism/actions-workflows), builds and ships every repository:
 
-1. **Pull request.** The pipeline runs the unit tests and the coverage check, deploys the change as its own App Engine
-   version named `pr-<number>`, and runs the Cucumber acceptance tests against that version. Closing the pull request
-   deletes the version.
+1. **Pull request.** The pipeline runs the unit tests and coverage check, deploys the change as an App Engine version
+   named `pr-<number>`, and runs the Cucumber acceptance tests against it. Closing the pull request deletes the version.
 2. **Merge to master.** The pipeline builds again, deploys to production, and runs the same acceptance tests against
    production.
 
@@ -101,8 +99,8 @@ front-end ones to npm under `@trevorism`.
 ## Watching production
 
 - [testing](https://github.com/trevorism/testing) registers test suites and runs them on request.
-- [monitor](https://github.com/trevorism/monitor) runs acceptance suites on a schedule, so a service that breaks
-  between deploys still gets caught.
+- [monitor](https://github.com/trevorism/monitor) runs acceptance suites on a schedule, catching breakage between
+  deploys.
 - Test runs report their results back as events, whether they're Cucumber, Cypress or Vitest suites
   ([vitest-test-result-events](https://github.com/trevorism/vitest-test-result-events)).
 - The [health dashboard](https://health-dash.testing.trevorism.com) shows the status of each service.

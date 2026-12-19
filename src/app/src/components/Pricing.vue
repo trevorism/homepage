@@ -6,7 +6,7 @@
       compact
       eyebrow="Pricing"
       title="Read it for free. Build on it for $10 a month."
-      tagline="The source, the docs and every OpenAPI spec are public. A tenant gives your app its own space on the live platform."
+      tagline="The source, docs and API specs are public. A tenant gives your app its own space on the live platform."
       :image="dollars"
     ></PageHero>
 
@@ -34,21 +34,17 @@
 
     <section class="container mx-auto grid gap-10 px-6 pb-12 md:grid-cols-2">
       <div>
-        <h2 class="mb-3 text-2xl font-bold text-slate-900">What a tenant includes</h2>
-        <ul class="ml-6 list-disc text-slate-700">
-          <li v-for="item in tenantIncludes" :key="item" class="mb-2">{{ item }}</li>
-        </ul>
-      </div>
-      <div>
         <h2 class="mb-3 text-2xl font-bold text-slate-900">Billing</h2>
         <p class="mb-3 text-slate-700">
-          Billing is monthly through Stripe. From <router-link to="/tenant" class="underline">/tenant</router-link> you
-          can update your card, see invoices or cancel.
+          Billed monthly through Stripe. Update your card, see invoices or cancel from
+          <router-link to="/tenant" class="underline">/tenant</router-link>.
         </p>
-        <p class="mb-8 text-slate-700">
-          If a payment fails or you cancel, the tenant keeps running for a grace period, and then administrator access is
-          suspended. Your data is kept, and restarting the subscription restores access.
+        <p class="text-slate-700">
+          If a payment fails or you cancel, the tenant runs through a grace period, then admin access is suspended. Your
+          data is kept, and resubscribing restores access.
         </p>
+      </div>
+      <div>
         <h2 class="mb-3 text-2xl font-bold text-slate-900">Limits</h2>
         <p class="text-slate-700">
           One person builds and runs this platform, and there is no SLA. Read the
@@ -69,33 +65,26 @@ const plans = [
   {
     name: 'Source and docs',
     price: '$0',
-    includes: 'Every service, library and pipeline on GitHub, the docs on this site, and each service’s OpenAPI spec. No account needed.',
+    includes: 'All of the source, docs and API specs. No account needed.',
     action: 'Source on GitHub',
     href: SOURCE_URL
   },
   {
     name: 'Tenant',
     price: '$10 a month',
-    includes: 'Your own users, roles, app credentials and isolated data on the live platform, with an admin console.',
+    includes: 'Your own users, roles, app credentials and isolated data, managed from an admin console.',
     action: 'Create a tenant',
     to: '/tenant',
     featured: true,
-    note: 'Creating one needs a free trevorism.com account, which I approve by hand.'
+    note: 'Requires a free trevorism.com account, approved by hand.'
   },
   {
     name: 'Work with me',
     price: 'Quoted',
-    includes: 'I build what you need on the platform, and you get the software.',
+    includes: 'I build what your business needs on the platform.',
     action: 'Tell me about it',
     to: '/work-with-me'
   }
 ]
 
-const tenantIncludes = [
-  'Users of your own, separate from every other tenant, with their own sign-in.',
-  'Roles and permissions that you assign to your users.',
-  'App credentials (a client id and secret) for server-to-server calls.',
-  'Data saved through the data API, kept in a namespace no other tenant can reach.',
-  'An admin console for your users and apps.'
-]
 </script>
