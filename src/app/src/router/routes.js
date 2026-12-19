@@ -45,8 +45,8 @@ export const pageRoutes = [
         name: 'Splash',
         component: Splash,
         meta: {
-            title: 'Trevorism | A reference software platform, live in production',
-            description: 'A live reference implementation of a software platform: small web services for sign-in, tenants, data, events and deployment, with source on GitHub.'
+            title: 'Trevorism | A reference microservice platform, live since 2017',
+            description: 'A live reference microservice platform with pluggable enterprise functionality for small businesses and creators. In production since 2017.'
         }
     },
     ...docRoutes,
@@ -65,7 +65,7 @@ export const pageRoutes = [
         component: About,
         meta: {
             title: 'About Trevor | Trevorism',
-            description: 'Trevor builds and runs Trevorism, a reference software platform of small web services that is live in production, with its source on GitHub.'
+            description: 'Trevor builds and runs Trevorism, a reference microservice platform in production since 2017, with all of its source on GitHub.'
         }
     },
     {

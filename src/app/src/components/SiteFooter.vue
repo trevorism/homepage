@@ -3,7 +3,7 @@
     <div class="container mx-auto grid grid-cols-2 gap-8 px-6 py-12 sm:grid-cols-4">
       <div class="col-span-2 sm:col-span-1">
         <p class="text-lg font-bold text-white">Trevorism</p>
-        <p class="mt-2 text-sm">A live reference implementation of a software platform, with its source on GitHub.</p>
+        <p class="mt-2 text-sm">A reference microservice platform, live in production since 2017, with its source on GitHub.</p>
       </div>
       <nav v-for="column in columns" :key="column.name" :aria-label="column.name">
         <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-slate-400">{{ column.name }}</p>

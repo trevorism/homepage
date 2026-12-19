@@ -7,7 +7,7 @@ description: The services behind Trevorism, what every service has in common, ho
 updated: "2026-12-19"
 ---
 
-Trevorism is a set of small web services, each in its own repository, that together make a platform. Every service is
+Trevorism is a set of microservices, each in its own repository, that together make a platform. Every service is
 built the same way, secured the same way and shipped through the same pipeline. This page walks through each of those,
 with links to the code.
 
@@ -56,7 +56,7 @@ Every service built from the template answers the same three routes:
 
 ## How requests are secured
 
-[Auth](/docs/auth) issues a signed token that carries an account's role, permissions and tenant. Every service checks
+[Auth](/docs/auth) issues a signed JWT that carries an account's role, permissions and tenant. Every service checks
 it with the same library,
 [micronaut-security-utils](https://github.com/trevorism/micronaut-security-utils). A route states what it needs in one
 annotation. This is datastore's route for creating a record

@@ -4,8 +4,8 @@
 
     <PageHero
       eyebrow="A live reference implementation"
-      title="The foundation every app needs, running in production"
-      tagline="Trevorism is a platform of small web services for sign-in, multi-tenant data, events, schedules, testing and deployment. Each one is live, has an OpenAPI spec, and has its source on GitHub. Read how it’s built, or call it from your own app."
+      title="The foundation every app needs"
+      tagline="Trevorism is a platform of microservices that brings pluggable enterprise functionality to small businesses and creators. It has run live in production since 2017, every service publishes an OpenAPI spec, and all of the source is on GitHub. Read how it’s built, or call it from your own app."
       :image="glassBuilding"
     >
       <router-link to="/docs" class="hero-primary button-primary">Explore the docs</router-link>
@@ -21,9 +21,9 @@
 
     <section class="layers container mx-auto px-6 py-14 sm:py-20">
       <p class="section-eyebrow">The platform</p>
-      <h2 class="section-title mb-3">Small services, one token</h2>
+      <h2 class="section-title mb-3">A microservice architecture</h2>
       <p class="mb-10 max-w-2xl text-lg text-slate-600">
-        Each piece of the foundation is its own service with its own repo. One token from auth works across all of them.
+        Each capability is its own service, with its own repository, tests and deployment. Plug in the ones you need and leave the rest. Services trust a signed JWT from auth, so a caller’s role, permissions and tenant travel with every request.
       </p>
       <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <li v-for="layer in layers" :key="layer.name" class="layer flex flex-col rounded-lg border border-slate-200 p-6 shadow-sm">

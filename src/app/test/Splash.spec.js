@@ -14,7 +14,7 @@ const linkTargets = (wrapper, selector) =>
 describe('Splash', () => {
   it('introduces the platform as a live reference implementation', () => {
     const hero = mountHome().find('.page-hero')
-    expect(hero.find('h1').text()).toBe('The foundation every app needs, running in production')
+    expect(hero.find('h1').text()).toBe('The foundation every app needs')
     expect(hero.text()).toContain('A live reference implementation')
   })
 

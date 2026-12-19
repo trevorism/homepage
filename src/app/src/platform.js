@@ -47,7 +47,7 @@ export const requestSteps = [
   {
     title: 'Sign in',
     request: 'POST auth.trevorism.com/token',
-    detail: 'Auth checks the password and returns a signed token carrying the account’s role, permissions and tenant.'
+    detail: 'Auth checks the password and returns a signed JWT carrying the account’s role, permissions and tenant.'
   },
   {
     title: 'Call any service',

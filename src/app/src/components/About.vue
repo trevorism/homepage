@@ -9,8 +9,8 @@
         I'm Trevor, a software engineer with about 20 years of experience and the founder of Trevorism LLC.
       </p>
       <p class="mb-5">
-        Trevorism is the platform I build and run: small web services for sign-in, tenants, data, events, schedules,
-        testing and deployment, all live in production with their source on GitHub. I treat it as a reference
+        Trevorism is the platform I build and run: microservices that bring pluggable enterprise functionality to small
+        businesses and creators, live in production since 2017 with all of the source on GitHub. I treat it as a reference
         implementation. Every service starts from the same template, shares the same libraries and ships through the same
         pipeline, so anyone can read how a production system fits together.
       </p>

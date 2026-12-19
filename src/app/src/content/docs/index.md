@@ -8,9 +8,10 @@ description: How the Trevorism platform is built, and how to call its sign-in, t
 updated: "2026-12-19"
 ---
 
-Trevorism is a live reference implementation of a software platform. Each part most applications need, from sign-in
-and tenants to data, events, schedules, testing and deployment, is a small web service. Every one runs in production,
-publishes an OpenAPI spec, and has its source on GitHub.
+Trevorism is a live reference implementation of a microservice platform that brings pluggable enterprise
+functionality to small businesses and creators. Sign-in, tenants, data, events, schedules, testing and deployment are
+each a separate service. The platform has run in production since 2017, and every service publishes an OpenAPI spec
+and has its source on GitHub.
 
 These docs serve two kinds of reader. If you want to see how a production platform fits together, start with the
 architecture. If you want to call it from your own app, start with the quickstart.
