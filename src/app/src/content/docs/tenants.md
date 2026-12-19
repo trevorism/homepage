@@ -2,11 +2,9 @@
 title: Give your app its own users and data
 nav: Tenants
 section: Tasks
-order: 4
+order: 5
 description: A tenant gives your app its own accounts, server credentials and records, kept apart from every other tenant. How to create one and what it contains.
 updated: "2026-12-18"
-task: Give your app its own users, apps and data
-firstCall: "POST https://tenant.auth.trevorism.com/subscribedtenant"
 services:
   - name: Tenant
     baseUrl: https://tenant.auth.trevorism.com

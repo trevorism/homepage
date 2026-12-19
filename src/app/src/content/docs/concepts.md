@@ -2,7 +2,7 @@
 title: Tokens, roles, permissions and tenants
 nav: Concepts
 section: Start here
-order: 2
+order: 3
 description: What a token carries, which roles each route accepts, how the C R U D E permission letters are checked, and how a tenant keeps accounts and records apart.
 updated: "2026-12-18"
 ---

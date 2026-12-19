@@ -16,6 +16,16 @@ import Improvement from "../components/articles/Improvement.vue";
 import Tenant from "../components/Tenant.vue";
 import NotFound from "../components/NotFound.vue";
 import { docs } from '../docs.js'
+import { articles } from '../articles.js'
+
+const articleComponents = { production: Production, prototype: Prototype, improvement: Improvement, trends: Trends }
+
+const articleRoutes = articles.map((article) => ({
+    path: article.path,
+    name: article.name,
+    component: articleComponents[article.name],
+    meta: { title: `${article.title} | Trevorism`, description: article.description }
+}))
 
 const docRoutes = docs.map((doc) => ({
     path: doc.path,
@@ -35,8 +45,8 @@ export const pageRoutes = [
         name: 'Splash',
         component: Splash,
         meta: {
-            title: 'Web APIs for sign-in, roles and tenant data | Trevorism',
-            description: 'HTTP APIs for tasks most apps need: sign-in with roles and permissions, a separate tenant for each customer, and JSON storage. Source on GitHub.'
+            title: 'Trevorism | A reference software platform, live in production',
+            description: 'A live reference implementation of a software platform: small web services for sign-in, tenants, data, events and deployment, with source on GitHub.'
         }
     },
     ...docRoutes,
@@ -46,7 +56,7 @@ export const pageRoutes = [
         component: Pricing,
         meta: {
             title: 'Pricing | Trevorism',
-            description: 'A tenant is $10 a month: your own users, roles, app credentials and isolated data. Free accounts are approved by hand. Custom work is quoted.'
+            description: 'Reading the platform and its source is free. A tenant of your own on the live platform is $10 a month. Custom work is quoted.'
         }
     },
     {
@@ -55,7 +65,7 @@ export const pageRoutes = [
         component: About,
         meta: {
             title: 'About Trevor | Trevorism',
-            description: 'Trevor builds and runs the Trevorism platform: small HTTP services for sign-in, tenants and data, with their source on GitHub.'
+            description: 'Trevor builds and runs Trevorism, a reference software platform of small web services that is live in production, with its source on GitHub.'
         }
     },
     {
@@ -64,7 +74,7 @@ export const pageRoutes = [
         component: WorkWithMe,
         meta: {
             title: 'Work with me | Trevorism',
-            description: 'Want something built on these APIs? Tell me what it should do and I will reply.'
+            description: 'Want software built on the Trevorism platform? Tell me what it should do and I will reply by email.'
         }
     },
     {
@@ -81,46 +91,11 @@ export const pageRoutes = [
         name: 'Apps',
         component: Apps,
         meta: {
-            title: 'Apps running on Trevorism | Trevorism',
-            description: 'Tools I run on the Trevorism platform, from goal tracking and changelogs to timelines and image sharing.'
+            title: 'Apps built on Trevorism | Trevorism',
+            description: 'Apps that run on the Trevorism platform, from goal tracking and timelines to image sharing, plus the dashboards that watch the platform itself.'
         }
     },
-    {
-        path: '/articles/prototype',
-        name: 'prototype',
-        component: Prototype,
-        meta: {
-            title: 'Prototype Driven Development | Trevorism',
-            description: 'When a feature needs a complex change or new libraries, coding first, in a specific way, pays off. An introduction to prototype driven development.'
-        }
-    },
-    {
-        path: '/articles/trends',
-        name: 'trends',
-        component: Trends,
-        meta: {
-            title: 'Technology Trends | Trevorism',
-            description: 'Computing power grows exponentially, software gets smaller and more distributed, and machines talk to machines. What that means for the software we build.'
-        }
-    },
-    {
-        path: '/articles/production',
-        name: 'production',
-        component: Production,
-        meta: {
-            title: 'Productionalized Web Service | Trevorism',
-            description: 'What a complete, production-ready web service looks like: HTTPS, automated tests, continuous integration, zero-downtime deploys, monitoring and security.'
-        }
-    },
-    {
-        path: '/articles/improvement',
-        name: 'improvement',
-        component: Improvement,
-        meta: {
-            title: 'Scientific Improvement | Trevorism',
-            description: 'A framework for sustained improvement, borrowed from the scientific method and software engineering, that works for individuals and scales to whole teams.'
-        }
-    }
+    ...articleRoutes
 ]
 
 export const appRoutes = [

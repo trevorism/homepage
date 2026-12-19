@@ -1,62 +1,59 @@
 <template>
   <div id="apps">
     <HeaderBar :local="true"></HeaderBar>
-    <h1 class="text-3xl font-bold ml-4 mb-2">Apps</h1>
-    <p class="ml-4 mb-2">
-      Everything here runs on the same platform as the APIs in the <router-link to="/docs" class="underline">docs</router-link>.
-    </p>
-    <ul class="list-disc ml-10">
-      <li>
-        <va-chip class="w-1/6" flat href="https://active.project.trevorism.com">Service Registry</va-chip> View a list
-        of all Trevorism integrated services and libraries
-      </li>
-      <li class="mt-2">
-        <va-chip class="w-1/6" flat href="https://health-dash.testing.trevorism.com">Health Dashboard</va-chip> View
-        health and monitoring status of Trevorism services
-      </li>
-      <li class="mt-2">
-        <va-chip class="w-1/6" flat href="https://changelog.project.trevorism.com">Changelog</va-chip> Shows key changes
-        to the platform over time.
-      </li>
-      <li class="mt-2">
-        <va-chip class="w-1/6" flat href="https://timeline.draw.trevorism.com">Timeline Generator</va-chip> Create a
-        downloadable color coded timeline with pixel perfect scale
-      </li>
-      <li class="mt-2">
-        <va-chip class="w-1/6" flat href="https://prompt.action.trevorism.com">Ask a Question</va-chip> Ask questions of
-        other Trevorism users and get answers
-      </li>
-      <li class="mt-2">
-        <va-chip class="w-1/6" flat href="https://goals.action.trevorism.com">Goals</va-chip> Track long-term goals
-        with metrics and progress
-      </li>
-      <li class="mt-2">
-        <va-chip class="w-1/6" flat href="https://candlebot.trade.trevorism.com">Crypto Charts</va-chip> View
-        cryptocurrency financial charts
-      </li>
-      <li class="mt-2">
-        <va-chip class="w-1/6" flat href="https://billing.trade.trevorism.com">Crypto Payments</va-chip> Send or receive
-        crypto payments
-      </li>
-      <li class="mt-2">
-        <va-chip class="w-1/6" flat href="https://memowand.com">Memowand</va-chip> Private group image sharing
-      </li>
-    </ul>
 
-    <p class="ml-4 mt-6 mb-2">
+    <PageHero
+      compact
+      eyebrow="Apps"
+      title="Built on the platform"
+      tagline="Apps I run on the same platform as everything in the docs, and the dashboards that watch the platform itself."
+      :image="glassBuilding"
+    ></PageHero>
+
+    <section v-for="group in groups" :key="group.name" class="app-group container mx-auto px-6 pt-12">
+      <h2 class="section-title mb-6">{{ group.name }}</h2>
+      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <li v-for="app in group.apps" :key="app.href" class="app flex flex-col rounded-lg border border-slate-200 p-6 shadow-sm">
+          <a :href="app.href" class="mb-2 text-lg font-bold text-slate-900 hover:underline">{{ app.name }}</a>
+          <p class="flex-1 text-slate-600">{{ app.detail }}</p>
+          <a v-if="app.source" :href="app.source" class="mt-4 text-sm font-semibold text-sky-700 hover:underline">Source on GitHub</a>
+        </li>
+      </ul>
+    </section>
+
+    <p class="container mx-auto px-6 pt-10 text-slate-600">
       Want something like this built?
-      <router-link to="/work-with-me" class="underline">Work with me</router-link>.
+      <router-link to="/work-with-me" class="font-semibold text-sky-700 hover:underline">Work with me</router-link>.
     </p>
   </div>
 </template>
 
-<script>
+<script setup>
 import HeaderBar from '@trevorism/ui-header-bar'
+import PageHero from './PageHero.vue'
+import { glassBuilding } from '../images.js'
 
-export default {
-  name: 'Apps',
-  components: { HeaderBar }
-}
+const source = (repo) => `https://github.com/trevorism/${repo}`
+
+const groups = [
+  {
+    name: 'Apps',
+    apps: [
+      { name: 'Goals', href: 'https://goals.action.trevorism.com', detail: 'Track long-term goals with metrics and progress.', source: source('goals') },
+      { name: 'Timeline Generator', href: 'https://timeline.draw.trevorism.com', detail: 'Draw a downloadable, color-coded timeline at an exact scale.', source: source('timeline') },
+      { name: 'Ask a Question', href: 'https://prompt.action.trevorism.com', detail: 'Ask questions of other Trevorism users and get answers.', source: source('prompt') },
+      { name: 'Memowand', href: 'https://memowand.com', detail: 'Private image sharing for small groups.', source: source('memo') },
+      { name: 'Crypto Payments', href: 'https://billing.trade.trevorism.com', detail: 'Send or receive cryptocurrency payments.', source: source('billing') },
+      { name: 'Crypto Charts', href: 'https://candlebot.trade.trevorism.com', detail: 'Charts of cryptocurrency prices.' }
+    ]
+  },
+  {
+    name: 'Watching the platform',
+    apps: [
+      { name: 'Service Registry', href: 'https://active.project.trevorism.com', detail: 'Every service and library on the platform, with links to its source.', source: source('active') },
+      { name: 'Health Dashboard', href: 'https://health-dash.testing.trevorism.com', detail: 'The health and monitoring status of each service.', source: source('health-dash') },
+      { name: 'Changelog', href: 'https://changelog.project.trevorism.com', detail: 'Key changes to the platform over time.', source: source('changelog') }
+    ]
+  }
+]
 </script>
-
-<style scoped></style>

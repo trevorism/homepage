@@ -2,11 +2,9 @@
 title: Store and query JSON over HTTP
 nav: Data
 section: Tasks
-order: 5
+order: 6
 description: Create, read, replace and delete JSON records by kind, then filter, sort and page through them. The tenant in your token decides which records you see.
 updated: "2026-12-18"
-task: Store and query JSON records
-firstCall: "POST https://datastore.data.trevorism.com/object/{kind}"
 services:
   - name: Storage
     baseUrl: https://datastore.data.trevorism.com

@@ -31,10 +31,9 @@ describe('docs', () => {
     expect(docSections.map((section) => section.name)).toEqual(['Start here', 'Tasks'])
   })
 
-  it('gives every task the line and first call the home page shows', () => {
+  it('links every task page to the services it documents', () => {
     for (const doc of docs.filter((page) => page.section === 'Tasks')) {
-      expect(doc.task, doc.slug).toBeTruthy()
-      expect(doc.firstCall, doc.slug).toBeTruthy()
+      expect(doc.services?.length, doc.slug).toBeGreaterThan(0)
     }
   })
 

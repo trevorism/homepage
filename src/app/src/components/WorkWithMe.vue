@@ -1,11 +1,18 @@
 <template>
   <div id="work-with-me">
     <HeaderBar :local="true"></HeaderBar>
-    <div class="container mx-auto max-w-2xl px-6 py-10">
-      <h1 class="mb-2 text-3xl font-bold">Work with me</h1>
-      <p class="mb-8">
-        If you'd rather have it built than build it yourself, tell me what it should do. I read every request and reply
-        by email. Only your email is required.
+
+    <PageHero
+      compact
+      eyebrow="Work with me"
+      title="Have it built on a platform that already runs"
+      tagline="Sign-in, tenants, data, schedules and deployment are already live, so the work goes into what is specific to your project."
+      :image="glassBuilding"
+    ></PageHero>
+
+    <div class="container mx-auto max-w-2xl px-6 py-12">
+      <p class="mb-8 text-lg text-slate-700">
+        Tell me what it should do. I read every request and reply by email. Only your email is required.
       </p>
 
       <p v-if="submitted" class="work-with-me-thanks rounded-md bg-green-50 p-6 text-lg">
@@ -34,6 +41,8 @@
 import { reactive, ref } from 'vue'
 import axios from 'axios'
 import HeaderBar from '@trevorism/ui-header-bar'
+import PageHero from './PageHero.vue'
+import { glassBuilding } from '../images.js'
 
 const INVALID_EMAIL_MESSAGE = 'Please add a valid email so I can reply.'
 const RESPONSE_MESSAGES = {

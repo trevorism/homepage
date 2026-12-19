@@ -2,7 +2,7 @@
 title: Create a tenant, get a token, make your first call
 nav: Quickstart
 section: Start here
-order: 1
+order: 2
 description: Go from no account to a stored JSON record. Create a tenant, sign in to it with one request, and use the token to save a record and read it back.
 updated: "2026-12-18"
 ---

@@ -4,19 +4,27 @@ import Pricing from '../src/components/Pricing.vue'
 
 const stubs = { HeaderBar: true, RouterLink: RouterLinkStub }
 
+const mountPricing = () => mount(Pricing, { global: { stubs } })
+
 describe('Pricing', () => {
   it('prices the tenant at ten dollars a month', () => {
-    expect(mount(Pricing, { global: { stubs } }).text()).toContain('$10 a month')
+    expect(mountPricing().text()).toContain('$10 a month')
+  })
+
+  it('keeps the source and docs free', () => {
+    const plan = mountPricing().findAll('.plan')[0]
+    expect(plan.text()).toContain('$0')
+    expect(plan.find('a[href="https://github.com/trevorism"]').exists()).toBe(true)
   })
 
   it('starts each plan where it can actually be started', () => {
-    const targets = mount(Pricing, { global: { stubs } })
+    const targets = mountPricing()
       .findAllComponents(RouterLinkStub)
       .map((link) => link.props('to'))
     expect(targets).toEqual(expect.arrayContaining(['/tenant', '/register', '/work-with-me']))
   })
 
   it('states the limits plainly', () => {
-    expect(mount(Pricing, { global: { stubs } }).text()).toContain('there is no SLA')
+    expect(mountPricing().text()).toContain('there is no SLA')
   })
 })

@@ -1,6 +1,20 @@
 Feature: Pages crawlers can read
   In order to be found through search and shared links, every page must be readable without JavaScript
 
+  Scenario: A crawler reads the home page
+    Given the application is alive
+    When a crawler requests "/"
+    Then the response status is 200
+    And the page contains "A live reference implementation"
+    And the page is canonical at "https://www.trevorism.com/"
+
+  Scenario: A crawler reads the architecture
+    Given the application is alive
+    When a crawler requests "/docs/architecture"
+    Then the response status is 200
+    And the page contains "From pull request to production"
+    And the page is canonical at "https://www.trevorism.com/docs/architecture"
+
   Scenario: A crawler reads the docs overview
     Given the application is alive
     When a crawler requests "/docs"
@@ -63,6 +77,7 @@ Feature: Pages crawlers can read
     Then the response status is 200
     And the page contains "<loc>https://www.trevorism.com/docs</loc>"
     And the page contains "<loc>https://www.trevorism.com/docs/quickstart</loc>"
+    And the page contains "<loc>https://www.trevorism.com/docs/architecture</loc>"
     And the page contains "<loc>https://www.trevorism.com/pricing</loc>"
     And the page contains "<loc>https://www.trevorism.com/work-with-me</loc>"
     And the page does not contain "<loc>https://www.trevorism.com/ai</loc>"

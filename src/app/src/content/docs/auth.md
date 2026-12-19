@@ -2,11 +2,9 @@
 title: Add sign-in, roles and permissions to your app
 nav: Auth
 section: Tasks
-order: 3
+order: 4
 description: Sign users in with one request, keep them signed in with refresh tokens, register and manage accounts in your tenant, and give your servers credentials.
 updated: "2026-12-18"
-task: Sign users in and check their roles and permissions
-firstCall: "POST https://auth.trevorism.com/token"
 services:
   - name: Auth
     baseUrl: https://auth.trevorism.com

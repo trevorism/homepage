@@ -39,7 +39,7 @@ describe('router', () => {
   })
 
   it('leaves the public pages open', () => {
-    for (const path of ['/', '/register', '/docs', '/docs/quickstart', '/pricing', '/work-with-me', '/about', '/sponsor', '/apps', '/logout']) {
+    for (const path of ['/', '/register', '/docs', '/docs/architecture', '/docs/quickstart', '/pricing', '/work-with-me', '/about', '/sponsor', '/apps', '/logout']) {
       expect(router.resolve(path).meta.requiresAuth, path).toBeUndefined()
     }
   })
@@ -72,12 +72,18 @@ describe('router', () => {
     }
   })
 
+  it('serves every article from the articles list', () => {
+    for (const path of ['/articles/production', '/articles/prototype', '/articles/improvement', '/articles/trends']) {
+      expect(router.resolve(path).name, path).not.toBe('NotFound')
+    }
+  })
+
   it('shows the not found page for unknown nested paths', () => {
     expect(router.resolve('/articles/missing').name).toBe('NotFound')
   })
 
   it('titles the browser tab after the page it navigates to', async () => {
     await router.push('/docs')
-    expect(document.title).toBe('Trevorism docs: web APIs for sign-in, tenants and data')
+    expect(document.title).toBe('Trevorism docs: a reference platform for sign-in, tenants and data')
   })
 })

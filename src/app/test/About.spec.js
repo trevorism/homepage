@@ -12,10 +12,10 @@ describe('About', () => {
     expect(wrapper.find('a[href="https://github.com/trevorism"]').exists()).toBe(true)
   })
 
-  it('links to the apps and to the contact form', () => {
+  it('links to the production checklist, the apps and the contact form', () => {
     const targets = mount(About, { global: { stubs } })
       .findAllComponents(RouterLinkStub)
       .map((link) => link.props('to'))
-    expect(targets).toEqual(['/apps', '/work-with-me'])
+    expect(targets).toEqual(['/articles/production', '/apps', '/work-with-me'])
   })
 })
