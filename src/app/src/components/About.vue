@@ -2,7 +2,7 @@
   <div id="about">
     <HeaderBar :local="true"></HeaderBar>
 
-    <PageHero compact eyebrow="About" title="About Trevor" :image="puzzle"></PageHero>
+    <PageHero compact title="About Trevor" :image="puzzle"></PageHero>
 
     <div class="container mx-auto max-w-3xl px-6 py-12 text-lg text-slate-700">
       <p class="mb-5">
