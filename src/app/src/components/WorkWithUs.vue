@@ -1,10 +1,10 @@
 <template>
-  <div id="work-with-me">
+  <div id="work-with-us">
     <HeaderBar :local="true"></HeaderBar>
 
     <PageHero
       compact
-      eyebrow="Work with me"
+      eyebrow="Work with us"
       title="Have it built on a platform that already runs"
       tagline="The foundation is already live, so the work goes into what is specific to your project."
       :image="glassBuilding"
@@ -12,11 +12,11 @@
 
     <div class="container mx-auto max-w-2xl px-6 py-12">
       <p class="mb-8 text-lg text-slate-700">
-        Tell me what it should do. I read every request and reply by email. Only your email is required.
+        Tell us what it should do. We read every request and reply by email. Only your email is required.
       </p>
 
-      <p v-if="submitted" class="work-with-me-thanks rounded-md bg-green-50 p-6 text-lg">
-        Thanks. I'll read this and reply by email.
+      <p v-if="submitted" class="work-with-us-thanks rounded-md bg-green-50 p-6 text-lg">
+        Thanks. We'll read this and reply by email.
       </p>
 
       <form v-else class="flex flex-col gap-6" novalidate @submit.prevent="submit">
@@ -44,7 +44,7 @@ import HeaderBar from '@trevorism/ui-header-bar'
 import PageHero from './PageHero.vue'
 import { glassBuilding } from '../images.js'
 
-const INVALID_EMAIL_MESSAGE = 'Please add a valid email so I can reply.'
+const INVALID_EMAIL_MESSAGE = 'Please add a valid email so we can reply.'
 const RESPONSE_MESSAGES = {
   400: INVALID_EMAIL_MESSAGE,
   429: 'Too many requests from your network. Please try again in an hour.'

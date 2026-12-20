@@ -39,6 +39,6 @@ describe('Splash', () => {
 
   it('offers paths to study it, build on it, or have it built', () => {
     expect(linkTargets(mountHome(), '.paths')).toEqual(paths.map((path) => path.to))
-    expect(paths.map((path) => path.to)).toEqual(['/docs/architecture', '/docs/quickstart', '/work-with-me'])
+    expect(paths.map((path) => path.to)).toEqual(['/docs/architecture', '/docs/quickstart', '/work-with-us'])
   })
 })

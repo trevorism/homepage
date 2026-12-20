@@ -39,15 +39,16 @@ describe('router', () => {
   })
 
   it('leaves the public pages open', () => {
-    for (const path of ['/', '/register', '/docs', '/docs/architecture', '/docs/quickstart', '/pricing', '/work-with-me', '/about', '/sponsor', '/apps', '/logout']) {
+    for (const path of ['/', '/register', '/docs', '/docs/architecture', '/docs/quickstart', '/pricing', '/work-with-us', '/about', '/sponsor', '/apps', '/logout']) {
       expect(router.resolve(path).meta.requiresAuth, path).toBeUndefined()
     }
   })
 
   it('sends retired pages to the pages that replaced them', async () => {
     const replacements = {
-      '/contact': '/work-with-me',
-      '/assessment': '/work-with-me',
+      '/work-with-me': '/work-with-us',
+      '/contact': '/work-with-us',
+      '/assessment': '/work-with-us',
       '/services': '/pricing',
       '/no-lock-in': '/docs',
       '/ai': '/docs',

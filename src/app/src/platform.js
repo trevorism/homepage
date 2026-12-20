@@ -16,5 +16,5 @@ export const services = [
 export const paths = [
   { name: 'Study it', summary: 'See how a production microservice platform fits together, from template to deploy.', action: 'Architecture', to: '/docs/architecture' },
   { name: 'Build on it', summary: 'Your own users, roles and isolated data on the live platform, for $10 a month.', action: 'Quickstart', to: '/docs/quickstart' },
-  { name: 'Have it built', summary: 'Tell me what your business needs, and I’ll build it on the platform.', action: 'Work with me', to: '/work-with-me' }
+  { name: 'Have it built', summary: 'Tell us what your business needs, and we’ll build it on the platform.', action: 'Work with us', to: '/work-with-us' }
 ]

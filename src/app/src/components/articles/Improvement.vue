@@ -13,7 +13,7 @@
 
       <p class="mb-2">
           Improvement is the key to success. Society wants and therefore rewards productivity,
-          so gains in this area are very valuable. I will describe a framework for sustained
+          so gains in this area are very valuable. This article describes a framework for sustained
           improvement that can be applied to oneself, and can be scaled to teams and organizations.
           The secret lies within computer science and software engineering! Before that secret is revealed,
           let’s introduce a few concepts..

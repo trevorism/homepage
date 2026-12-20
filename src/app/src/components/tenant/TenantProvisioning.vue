@@ -15,7 +15,7 @@
       </p>
       <p class="mb-2 text-sm">
         If you have not heard from us within an hour, get in touch through the
-        <router-link to="/work-with-me">contact form</router-link> and quote request {{ requestId }}.
+        <router-link to="/work-with-us">contact form</router-link> and quote request {{ requestId }}.
       </p>
       <va-button color="primary" @click="$emit('retry')">Check again</va-button>
     </div>

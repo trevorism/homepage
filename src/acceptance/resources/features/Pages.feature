@@ -47,9 +47,9 @@ Feature: Pages crawlers can read
 
   Scenario: Visitors can ask for work
     Given the application is alive
-    When a crawler requests "/work-with-me"
+    When a crawler requests "/work-with-us"
     Then the response status is 200
-    And the page contains "Work with me"
+    And the page contains "Work with us"
     And the page contains "Only your email is required"
 
   Scenario Outline: Retired pages point to the pages that replaced them
@@ -59,12 +59,13 @@ Feature: Pages crawlers can read
     And it redirects to "<replacement>"
 
     Examples:
-      | retired     | replacement   |
-      | /contact    | /work-with-me |
-      | /assessment | /work-with-me |
-      | /services   | /pricing      |
-      | /no-lock-in | /docs         |
-      | /ai         | /docs         |
+      | retired       | replacement   |
+      | /work-with-me | /work-with-us |
+      | /contact      | /work-with-us |
+      | /assessment   | /work-with-us |
+      | /services     | /pricing      |
+      | /no-lock-in   | /docs         |
+      | /ai           | /docs         |
 
   Scenario: A work request without a valid email is refused
     Given the application is alive
@@ -79,5 +80,5 @@ Feature: Pages crawlers can read
     And the page contains "<loc>https://www.trevorism.com/docs/quickstart</loc>"
     And the page contains "<loc>https://www.trevorism.com/docs/architecture</loc>"
     And the page contains "<loc>https://www.trevorism.com/pricing</loc>"
-    And the page contains "<loc>https://www.trevorism.com/work-with-me</loc>"
+    And the page contains "<loc>https://www.trevorism.com/work-with-us</loc>"
     And the page does not contain "<loc>https://www.trevorism.com/ai</loc>"

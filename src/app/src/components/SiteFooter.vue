@@ -46,7 +46,7 @@ const columns = [
     name: 'Trevorism',
     links: [
       { to: '/about', text: 'About' },
-      { to: '/work-with-me', text: 'Work with me' },
+      { to: '/work-with-us', text: 'Work with us' },
       { to: '/sponsor', text: 'Sponsor' }
     ]
   }

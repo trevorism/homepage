@@ -23,7 +23,7 @@
 
     <p class="container mx-auto px-6 pt-10 text-slate-600">
       Want something like this built?
-      <router-link to="/work-with-me" class="font-semibold text-sky-700 hover:underline">Work with me</router-link>.
+      <router-link to="/work-with-us" class="font-semibold text-sky-700 hover:underline">Work with us</router-link>.
     </p>
   </div>
 </template>
