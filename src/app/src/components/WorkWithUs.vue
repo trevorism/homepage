@@ -5,7 +5,7 @@
     <PageHero
       compact
       eyebrow="Work with us"
-      title="Have it built on a platform that already runs"
+      title="Hire us to build on a platform that already runs"
       tagline="The foundation is already live, so the work goes into what is specific to your project."
       :image="glassBuilding"
     ></PageHero>
