@@ -53,13 +53,44 @@ calls `POST https://<source>.testing.trevorism.com/test`, a service that runs it
 
 ## Results
 
-A finished run sends a `testResult` event with its source, kind, outcome, test count and duration. Vitest suites can
-send it with [vitest-test-result-events](https://github.com/trevorism/vitest-test-result-events). Testing matches the
-event to a suite by `source` and `kind`, then records the run. A failed run with tests in it adds an error, and
-`GET /api/error` lists those errors.
+Results arrive as events. Each kind of test has a reporter that hooks into its runner and, when the run finishes,
+sends a `testResult` event with the `service`, `kind`, outcome, test count and duration.
 
-Metadata adjusts a suite. `POST /api/metadata` with `{"testSuiteId":"<suite-id>","disabled":true}` stops the suite
-from running. `shouldFail` keeps its failures out of the errors.
+| Kind | Reporter |
+|---|---|
+| `unit` | [test-result-events](https://github.com/trevorism/test-result-events), a JUnit listener |
+| `cucumber` | [gradle-acceptance-plugin](https://github.com/trevorism/gradle-acceptance-plugin), after the acceptance task |
+| `javascript` | [vitest-test-result-events](https://github.com/trevorism/vitest-test-result-events), a Vitest reporter |
+| `cypress` | [cypress-test-result-events](https://github.com/trevorism/cypress-test-result-events), a Cypress plugin |
+
+Any other runner can report the same way by posting that event to `https://event.data.trevorism.com/event/testResult`.
+Testing matches each event to a suite by service and kind, then records the run on the suite. A failed run with tests
+in it also records an error, and `GET /api/error` lists them.
+
+## Managing tests over time
+
+### Metadata
+
+Metadata changes how a suite is treated without changing the suite itself. `POST /api/metadata` with
+`{"testSuiteId":"<suite-id>","disabled":true}` stops the suite from running, and `"shouldFail":true` keeps a
+known-broken suite's failures out of the errors.
+
+### Monitoring
+
+```sh
+curl -s https://monitor.testing.trevorism.com/monitor \
+  -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"source":"notes","kind":"cucumber","frequency":"daily","startDate":"2026-12-21T06:00:00Z"}'
+```
+
+Monitor finds the suite by `source` and `kind`, or by `testSuiteId`. It then creates a [schedule](/docs/actions) that
+runs the suite `hourly`, `daily` or `weekly`, catching breakage between deploys. Left out, `kind` is `cucumber`,
+`frequency` is `weekly` and `startDate` is now. `POST /monitor/{id}` runs the suite at once, and
+`DELETE /monitor/{id}` removes the monitor and its schedule.
+
+The [health dashboard](https://health-dash.testing.trevorism.com) shows the status of each service
+([source on GitHub](https://github.com/trevorism/health-dash)).
 
 ## Routes
 
@@ -73,16 +104,3 @@ from running. `shouldFail` keeps its failures out of the errors.
 | `POST` | `/api/suite/{id}` | `RE` | Runs a suite |
 | `GET` | `/api/error` | `R` | Lists failures |
 | `POST` | `/api/metadata` | `C` | Disables a suite or marks it as expected to fail |
-
-## Run a suite on a schedule
-
-```sh
-curl -s https://monitor.testing.trevorism.com/monitor \
-  -H "Authorization: Bearer $TOKEN" \
-  -H 'Content-Type: application/json' \
-  -d '{"source":"notes","kind":"cucumber","frequency":"daily","startDate":"2026-12-21T06:00:00Z"}'
-```
-
-Monitor finds the suite by `source` and `kind`, or by `testSuiteId`. It then creates a [schedule](/docs/actions) that
-runs the suite `hourly`, `daily` or `weekly`. Left out, `kind` is `cucumber`, `frequency` is `weekly` and `startDate`
-is now. `POST /monitor/{id}` runs the suite at once, and `DELETE /monitor/{id}` removes the monitor and its schedule.
