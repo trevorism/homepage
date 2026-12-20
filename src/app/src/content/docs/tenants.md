@@ -114,12 +114,3 @@ Each of these is enforced in code:
   ([source on GitHub](https://github.com/trevorism/auth-provider/blob/master/src/main/groovy/com/trevorism/auth/controller/TokenController.groovy)).
 - The data routes choose where records live from the token's tenant, and nothing in a request can point them elsewhere
   ([source on GitHub](https://github.com/trevorism/datastore/blob/master/src/main/groovy/com/trevorism/gcloud/bean/DatastoreProvider.groovy)).
-
-## Limits
-
-- A trevorism.com account can own one tenant. A second tenant needs a second account and a second subscription.
-- There are no tenants inside a tenant. All of your app's users share it, so an app that serves several customers has
-  to keep their records apart itself.
-- Creating a tenant needs an approved trevorism.com account.
-- Tenant names and domains are unique across the platform. A name or domain held by another account's unpaid
-  reservation isn't available either.
