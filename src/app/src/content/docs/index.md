@@ -18,7 +18,6 @@ quickstart.
 ## Study the platform
 
 - [Architecture](/docs/architecture): the services, what they share, and the path from pull request to production.
-- [Concepts](/docs/concepts): tokens, roles, permissions and tenants, and the code that checks each one.
 
 ## Build on it
 

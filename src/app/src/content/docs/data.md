@@ -50,8 +50,7 @@ The answer is `201` with the stored record, including the numeric `id` it was gi
 | `POST` | `/sort/{kind}` | `R` | The records, in order |
 | `POST` | `/page/{kind}` | `R` | One page of records |
 
-Each route takes a token with the `user` role or higher, and the permission letter in the Needs column
-([Concepts](/docs/concepts)).
+Each route takes a token with the `user` role or higher, and the permission letter in the Needs column.
 
 ## Replace a record
 

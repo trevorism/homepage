@@ -15,6 +15,8 @@ deployment pipeline. This page covers each, with links to the code.
 Services are grouped by what they do, and the group usually shows in the hostname:
 `<service>.<group>.trevorism.com`.
 
+![Trevorism services by group: auth, action, project, testing and data](../../assets/architecture-services.svg)
+
 | Group | What it covers | Services |
 |---|---|---|
 | auth | Sign-in, tokens, accounts and tenants | [auth](https://github.com/trevorism/auth-provider), [login](https://github.com/trevorism/login), [tenant](https://github.com/trevorism/tenant), [admin](https://github.com/trevorism/admin) |
@@ -69,8 +71,7 @@ Map<String, Object> create(String kind, @Body Map<String, Object> data) {
 }
 ```
 
-A route without `@Secure` is public, so every new route needs a decision. [Concepts](/docs/concepts) explains the roles
-and permission letters and the order the checks run in.
+A route without `@Secure` is public, so every new route needs a decision.
 
 A service calling another signs in as an app with its own client id and secret.
 [secure-http-utils](https://github.com/trevorism/secure-http-utils) gets and attaches that token. Browser

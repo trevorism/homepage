@@ -17,8 +17,7 @@ services:
 ---
 
 Auth holds the accounts in your tenant and issues the tokens every other service checks. Your app sends a username and
-password, gets a token back, and sends the token with each call. Roles, permissions and tenants are explained in
-[Concepts](/docs/concepts). This page covers the requests. Auth: [Swagger](https://auth.trevorism.com/help),
+password, gets a token back, and sends the token with each call. Auth: [Swagger](https://auth.trevorism.com/help),
 [source on GitHub](https://github.com/trevorism/auth-provider).
 
 ## Sign a user in
