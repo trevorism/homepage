@@ -16,13 +16,9 @@
 <rect x="35" y="157" width="90" height="30" rx="6" fill="#ffe6cc" stroke="#d79b00"/>
 <text x="80" y="172" font-size="12" text-anchor="middle" dominant-baseline="central">schedule</text>
 <rect x="135" y="157" width="90" height="30" rx="6" fill="#ffe6cc" stroke="#d79b00"/>
-<text x="180" y="172" font-size="12" text-anchor="middle" dominant-baseline="central">threshold</text>
-<rect x="35" y="197" width="90" height="30" rx="6" fill="#ffe6cc" stroke="#d79b00"/>
-<text x="80" y="212" font-size="12" text-anchor="middle" dominant-baseline="central">alert</text>
-<rect x="135" y="197" width="90" height="30" rx="6" fill="#ffe6cc" stroke="#d79b00"/>
-<text x="180" y="212" font-size="12" text-anchor="middle" dominant-baseline="central">email</text>
-<rect x="85" y="237" width="90" height="30" rx="6" fill="#ffe6cc" stroke="#d79b00"/>
-<text x="130" y="252" font-size="12" text-anchor="middle" dominant-baseline="central">chat</text>
+<text x="180" y="172" font-size="12" text-anchor="middle" dominant-baseline="central">email</text>
+<rect x="85" y="197" width="90" height="30" rx="6" fill="#ffe6cc" stroke="#d79b00"/>
+<text x="130" y="212" font-size="12" text-anchor="middle" dominant-baseline="central">chat</text>
 <rect x="270" y="115" width="240" height="170" fill="#dae8fc" stroke="#6c8ebf"/>
 <text x="390" y="137" font-size="14" text-anchor="middle" dominant-baseline="central">project</text>
 <rect x="295" y="157" width="90" height="30" rx="6" fill="#ffe6cc" stroke="#d79b00"/>

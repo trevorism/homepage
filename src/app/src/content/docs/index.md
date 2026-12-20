@@ -4,8 +4,8 @@ metaTitle: "Trevorism docs: a reference platform for sign-in, tenants and data"
 nav: Overview
 section: Start here
 order: 0
-description: How the Trevorism platform is built, and how to call its sign-in, tenant and data services from your own app, with real requests.
-updated: "2026-12-19"
+description: How the Trevorism platform is built, and how to call its sign-in, tenant, data, action and testing services from your app, with real requests.
+updated: "2026-12-20"
 ---
 
 Trevorism is a microservice platform that brings pluggable enterprise functionality to small businesses and
@@ -26,8 +26,9 @@ quickstart.
   credentials of their own.
 - [Tenants](/docs/tenants): give your app its own users and its own data, apart from every other tenant.
 - [Data](/docs/data): store JSON records, then read, replace, filter, sort and page through them.
-
-The other services are live and their source is public. Each gets a page once its tenant isolation is confirmed.
+- [Actions](/docs/actions): call endpoints on a schedule, send email and prompt language models.
+- [Testing](/docs/testing): register test suites, run them on demand or on a schedule, and track their results.
+- [MCP](/docs/mcp): connect an AI agent that calls the platform with a user's token.
 
 ## How every service behaves
 

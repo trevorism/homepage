@@ -21,7 +21,7 @@ Services are grouped by what they do, and the group usually shows in the hostnam
 |---|---|---|
 | auth | Sign-in, tokens, accounts and tenants | [auth](https://github.com/trevorism/auth-provider), [login](https://github.com/trevorism/login), [tenant](https://github.com/trevorism/tenant), [admin](https://github.com/trevorism/admin) |
 | data | JSON records, files, events and queries | [datastore](https://github.com/trevorism/datastore), [data](https://github.com/trevorism/data), [bucket](https://github.com/trevorism/bucket), [event](https://github.com/trevorism/event), [bigquery](https://github.com/trevorism/bigquery), [memory](https://github.com/trevorism/memory) |
-| action | Schedules, thresholds, alerts, email and language models | [schedule](https://github.com/trevorism/schedule), [threshold](https://github.com/trevorism/threshold), [alert](https://github.com/trevorism/alert), [email](https://github.com/trevorism/email), [chat](https://github.com/trevorism/chat) |
+| action | Schedules, email and language models | [schedule](https://github.com/trevorism/schedule), [email](https://github.com/trevorism/email), [chat](https://github.com/trevorism/chat) |
 | project | The registry, deployment and AI-agent access | [active](https://github.com/trevorism/active), [deploy](https://github.com/trevorism/deploy), [mcp](https://github.com/trevorism/mcp) |
 | testing | Test suites, monitors and health | [testing](https://github.com/trevorism/testing), [monitor](https://github.com/trevorism/monitor), [health-dash](https://github.com/trevorism/health-dash) |
 
