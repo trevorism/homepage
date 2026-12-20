@@ -132,15 +132,9 @@ Tokens from accounts on trevorism.com itself have no tenant, and their records s
 
 ## Limits
 
-- One person builds and runs these services, and there is no SLA. The first request after an idle period can be slow.
-- `https://data.trevorism.com` forwards the same `/object` requests to the storage service, but reports a missing
-  record as `500` and takes different `/filter`, `/sort` and `/page` bodies. These docs call the storage service directly.
 - A browser page on your own domain can't call the storage service, because it sends no CORS headers. Call it from your
   server.
 - A request can filter, sort or page, but not two of those at once.
 - `GET /object/{kind}`, `/filter` and `/sort` return every matching record in one response. Use `/page` for large kinds.
-- Filters can't use `!=` or `"type":"or"`. Both get `500`.
-- Queries use single-field indexes only. That means one sort field, and in an `and` filter, either `=` on any number of
-  fields or `<`, `<=`, `>` and `>=` on a single field, but not both. Anything else gets `500`.
 - Records that lack the field you filter or sort on are left out. So are values that can't be queried: nested objects,
   arrays, and strings longer than 1500 bytes.

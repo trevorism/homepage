@@ -45,7 +45,7 @@ inactive account all get the same `400`, rather than `401`.
 
 ## Check a token from your server
 
-Your server can't check a token's signature, because the signing key stays inside my services. Ask auth instead:
+Your server can't check a token's signature, because the signing key stays inside the auth service. Ask auth instead:
 
 ```sh
 curl -s https://auth.trevorism.com/user/me \
@@ -101,7 +101,8 @@ curl -s https://auth.trevorism.com/user \
 
 The response is the new account, in the same form as `/user/me`. Usernames need at least three characters and passwords
 at least six. Usernames and emails are stored in lowercase and must be unique in the tenant. A duplicate gets `400`.
-Unless the request sets `doNotNotifySiteAdminOfRegistration` to `true`, auth emails me the new username and email.
+Unless the request sets `doNotNotifySiteAdminOfRegistration` to `true`, auth emails the site administrator the new
+username and email.
 
 ## Activate users and set permissions
 
@@ -183,7 +184,7 @@ Your tenant's sign-in page, `https://login.auth.trevorism.com/<tenant-guid>`, ha
 never create accounts. They sign a person in only when your tenant has exactly one account with that email address and
 the account is active. For Google, the address must also be one Google reports as verified
 ([source on GitHub](https://github.com/trevorism/auth-provider/blob/master/src/main/groovy/com/trevorism/auth/service/AccessTokenService.groovy)).
-The page sends people back only to addresses I have allowed. See the limits below.
+The page sends people back only to addresses on an allowlist. See the limits below.
 
 ## Password reset
 
@@ -237,11 +238,11 @@ It answers `true`, or `false` when the current password doesn't match.
 | `GET` | `/app/{id}` | `tenant_admin` |
 | `DELETE` | `/app/{id}` | `tenant_admin` |
 
-Each role is the lowest that passes, and higher roles pass too. The other routes in Swagger serve my sign-in page.
+Each role is the lowest that passes, and higher roles pass too. The other routes in Swagger serve the trevorism.com
+sign-in page.
 
 ## Limits
 
-- One person builds and runs these services, and there is no SLA. The first request after an idle period can be slow.
 - A password stops working a year after the account was activated or the password was last changed. A reset fixes it.
 - An app's secret stops working a year after it was issued. Issue a new one before then.
 - Deactivating an account doesn't revoke tokens it already has. They run out within 15 minutes.
@@ -249,4 +250,4 @@ Each role is the lowest that passes, and higher roles pass too. The other routes
 - Google and Microsoft sign-in work only on your tenant's sign-in page, and that page sends people back only to
   addresses on an allowlist in auth's configuration
   ([source on GitHub](https://github.com/trevorism/auth-provider/blob/master/src/main/groovy/com/trevorism/auth/service/DefaultRedirectUriPolicy.groovy)).
-  Using it from your own domain needs a change from me.
+  Using it from your own domain needs your domain added to that allowlist.

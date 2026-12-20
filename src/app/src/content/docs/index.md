@@ -27,15 +27,10 @@ quickstart.
 - [Tenants](/docs/tenants): give your app its own users and its own data, apart from every other tenant.
 - [Data](/docs/data): store JSON records, then read, replace, filter, sort and page through them.
 
-The other services are live and their source is public. Each gets a page once I've confirmed it keeps tenants apart.
+The other services are live and their source is public. Each gets a page once its tenant isolation is confirmed.
 
 ## How every service behaves
 
 - Requests carry a bearer token from `https://auth.trevorism.com` in the `Authorization` header.
 - A missing or invalid token gets `401`. A valid token without the role or permission a route needs gets `403`.
 - Each service these pages cover answers `GET /ping` with `pong`, and its `GET /help` opens its Swagger UI.
-
-## Limits
-
-One person builds and runs these services, and there is no SLA. The first request to a service that has been idle can
-be slow.

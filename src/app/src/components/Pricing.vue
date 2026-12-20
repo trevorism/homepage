@@ -31,27 +31,6 @@
         </li>
       </ul>
     </section>
-
-    <section class="container mx-auto grid gap-10 px-6 pb-12 md:grid-cols-2">
-      <div>
-        <h2 class="mb-3 text-2xl font-bold text-slate-900">Billing</h2>
-        <p class="mb-3 text-slate-700">
-          Billed monthly through Stripe. Update your card, see invoices or cancel from
-          <router-link to="/tenant" class="underline">/tenant</router-link>.
-        </p>
-        <p class="text-slate-700">
-          If a payment fails or you cancel, the tenant runs through a grace period, then admin access is suspended. Your
-          data is kept, and resubscribing restores access.
-        </p>
-      </div>
-      <div>
-        <h2 class="mb-3 text-2xl font-bold text-slate-900">Limits</h2>
-        <p class="text-slate-700">
-          One person builds and runs this platform, and there is no SLA. Read the
-          <router-link to="/docs" class="underline">docs</router-link> before you depend on it.
-        </p>
-      </div>
-    </section>
   </div>
 </template>
 
@@ -76,7 +55,7 @@ const plans = [
     action: 'Create a tenant',
     to: '/tenant',
     featured: true,
-    note: 'Requires a free trevorism.com account, approved by hand.'
+    note: 'Requires a free trevorism.com account.'
   },
   {
     name: 'Work with me',

@@ -12,7 +12,7 @@ the tenant subscription, and `curl`.
 
 ## Get a trevorism.com account
 
-Register at [/register](/register). I approve new accounts by hand, so you can't sign in until I have. You use this
+Register at [/register](/register). New accounts need approval before they can sign in. You use this
 account to create and pay for a tenant. Your apps never use it.
 
 ## Create a tenant
