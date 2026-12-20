@@ -105,6 +105,5 @@ const note = await noteResponse.json()
 The token above belongs to your tenant's admin, which has every permission. Give your users and your servers accounts
 of their own before you ship anything.
 
-- [Concepts](/docs/concepts): what a token carries, and how roles, permissions and tenants decide each request.
 - [Auth](/docs/auth): accounts for your users and credentials for your servers.
 - [Data](/docs/data): replace, delete, filter, sort and page through records.

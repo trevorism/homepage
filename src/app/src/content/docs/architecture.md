@@ -69,8 +69,7 @@ Map<String, Object> create(String kind, @Body Map<String, Object> data) {
 }
 ```
 
-A route without `@Secure` is public, so every new route needs a decision. [Concepts](/docs/concepts) explains the roles
-and permission letters and the order the checks run in.
+A route without `@Secure` is public, so every new route needs a decision.
 
 A service calling another signs in as an app with its own client id and secret.
 [secure-http-utils](https://github.com/trevorism/secure-http-utils) gets and attaches that token. Browser

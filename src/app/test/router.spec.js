@@ -50,7 +50,8 @@ describe('router', () => {
       '/assessment': '/work-with-me',
       '/services': '/pricing',
       '/no-lock-in': '/docs',
-      '/ai': '/docs'
+      '/ai': '/docs',
+      '/docs/concepts': '/docs/auth'
     }
     for (const [retired, replacement] of Object.entries(replacements)) {
       await router.push(retired)

@@ -94,15 +94,15 @@ describe('DocsPage', () => {
 
   it('follows internal links without reloading the page', async () => {
     await mountPage()
-    const event = await clickLinkInArticle('/docs/concepts')
+    const event = await clickLinkInArticle('/docs/data')
     expect(event.defaultPrevented).toBe(true)
-    expect(router.push).toHaveBeenCalledWith('/docs/concepts')
+    expect(router.push).toHaveBeenCalledWith('/docs/data')
   })
 
   it('leaves external links and modified clicks to the browser', async () => {
     await mountPage()
     expect((await clickLinkInArticle('https://github.com/trevorism')).defaultPrevented).toBe(false)
-    expect((await clickLinkInArticle('/docs/concepts', { ctrlKey: true })).defaultPrevented).toBe(false)
+    expect((await clickLinkInArticle('/docs/data', { ctrlKey: true })).defaultPrevented).toBe(false)
     expect(router.push).not.toHaveBeenCalled()
   })
 })

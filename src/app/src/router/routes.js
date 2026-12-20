@@ -134,7 +134,8 @@ export const redirectRoutes = [
     { path: '/assessment', redirect: '/work-with-me' },
     { path: '/services', redirect: '/pricing' },
     { path: '/no-lock-in', redirect: '/docs' },
-    { path: '/ai', redirect: '/docs' }
+    { path: '/ai', redirect: '/docs' },
+    { path: '/docs/concepts', redirect: '/docs/auth' }
 ]
 
 export const notFoundRoute = {
