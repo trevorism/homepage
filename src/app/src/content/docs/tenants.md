@@ -67,34 +67,6 @@ curl -s https://tenant.auth.trevorism.com/tenant/me \
 
 A token from an account on trevorism.com itself, which has no tenant, gets `204` with no body.
 
-## What the tenant page calls
-
-The [/tenant](/tenant) page sends these requests with your trevorism.com account's token. Each one needs the `user`
-role.
-
-| Method | Path | What it does |
-|---|---|---|
-| `POST` | `/subscribedtenant/availability` | Says whether a name and domain are free |
-| `POST` | `/subscribedtenant` | Reserves the name and domain for you until you pay |
-| `POST` | `/subscribedtenant/{requestId}/session` | Starts a checkout and returns its URL |
-| `POST` | `/subscribedtenant/{requestId}/tenant` | Creates the tenant once the subscription is active |
-| `GET` | `/subscribedtenant/me` | Your request and its status |
-| `GET` | `/subscribedtenant/subscription` | The state of your subscription |
-| `POST` | `/subscribedtenant/portal` | Opens billing, where you change your card or cancel |
-
-The first request reserves the name and answers `201`:
-
-```sh
-curl -s https://tenant.auth.trevorism.com/subscribedtenant \
-  -H "Authorization: Bearer $TOKEN" \
-  -H 'Content-Type: application/json' \
-  -d '{"name":"Example Notes","domain":"notes.example.com"}'
-```
-
-```json
-{"dateCreated":"2026-12-18T15:20:41.000Z","domain":"notes.example.com","id":"<request-id>","name":"Example Notes","status":"PENDING_PAYMENT"}
-```
-
 ## Billing and suspension
 
 The subscription renews monthly. Change your card or cancel from [/tenant](/tenant). If the subscription stops, because
