@@ -15,6 +15,8 @@ deployment pipeline. This page covers each, with links to the code.
 Services are grouped by what they do, and the group usually shows in the hostname:
 `<service>.<group>.trevorism.com`.
 
+![Trevorism services by group: auth, action, project, testing and data](../../assets/architecture-services.svg)
+
 | Group | What it covers | Services |
 |---|---|---|
 | auth | Sign-in, tokens, accounts and tenants | [auth](https://github.com/trevorism/auth-provider), [login](https://github.com/trevorism/login), [tenant](https://github.com/trevorism/tenant), [admin](https://github.com/trevorism/admin) |
