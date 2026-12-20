@@ -7,18 +7,18 @@ description: Go from no account to a stored JSON record. Create a tenant, sign i
 updated: "2026-12-19"
 ---
 
-This page takes you from no account to a record stored in a tenant of your own. You need an email address, a card for
+This page takes you from no account to a record stored in a tenant of your own. You need an email address, a credit card for
 the tenant subscription, and `curl`.
 
 ## Get a trevorism.com account
 
 Register at [/register](/register). New accounts need approval before they can sign in. You use this
-account to create and pay for a tenant. Your apps never use it.
+account to create and pay for a tenant. 
 
 ## Create a tenant
 
 Sign in, open [/tenant](/tenant) and choose a name. A domain is optional. The page reserves the name, sends you to a
-checkout page for the subscription ([$10 a month](/pricing)), and creates the tenant once the payment goes through.
+checkout page for the subscription ([$10 a month](/pricing)), and creates the tenant once the payment goes through. 
 
 When it's done, you have the two values every request below needs:
 
@@ -40,11 +40,7 @@ TOKEN=$(curl -s https://auth.trevorism.com/token \
 echo "$TOKEN"
 ```
 
-```text
-eyJ...
-```
-
-The response is the token as plain text, valid for 15 minutes. Without `"type":"user"`, auth treats the id as an app's
+The response is a signed JWT, valid for 15 minutes. Without `"type":"user"`, auth treats the id as an app's
 client id and answers `400`, as it does for a wrong password. Without `tenantGuid`, auth signs in your trevorism.com
 account instead, and records stored with that token don't go to your tenant. Auth: [Swagger](https://auth.trevorism.com/help),
 [source on GitHub](https://github.com/trevorism/auth-provider).
@@ -102,8 +98,8 @@ const note = await noteResponse.json()
 
 ## Where to go next
 
-The token above belongs to your tenant's admin, which has every permission. Give your users and your servers accounts
-of their own before you ship anything.
+The token above belongs to your tenant's admin. Next, give your users and your servers accounts of their own, each with
+the permissions it needs.
 
 - [Auth](/docs/auth): accounts for your users and credentials for your servers.
-- [Data](/docs/data): replace, delete, filter, sort and page through records.
+- [Data](/docs/data): replace, filter, sort and page through records.

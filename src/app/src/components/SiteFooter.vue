@@ -12,11 +12,9 @@
             <router-link v-if="link.to" :to="link.to" class="hover:text-white hover:underline">{{ link.text }}</router-link>
             <a v-else :href="link.href" class="hover:text-white hover:underline">{{ link.text }}</a>
           </li>
+          <li v-if="column.showCopyright" class="text-slate-500">© Trevorism LLC</li>
         </ul>
       </nav>
-    </div>
-    <div class="border-t border-slate-800">
-      <p class="container mx-auto px-6 py-4 text-sm text-slate-500">© Trevorism LLC</p>
     </div>
   </footer>
 </template>
@@ -35,7 +33,7 @@ const columns = [
     ]
   },
   {
-    name: 'Check it',
+    name: 'Resources',
     links: [
       { href: STATUS_URL, text: 'Status' },
       { href: REGISTRY_URL, text: 'Service registry' },
@@ -44,6 +42,7 @@ const columns = [
   },
   {
     name: 'Trevorism',
+    showCopyright: true,
     links: [
       { to: '/about', text: 'About' },
       { to: '/work-with-us', text: 'Work with us' },

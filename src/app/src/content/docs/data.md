@@ -36,22 +36,6 @@ curl -s https://datastore.data.trevorism.com/object/note \
 
 The answer is `201` with the stored record, including the numeric `id` it was given.
 
-## Routes
-
-| Method | Path | Needs | Returns |
-|---|---|---|---|
-| `POST` | `/object/{kind}` | `C` | The new record, with `201` |
-| `GET` | `/object/{kind}` | `R` | Every record of the kind, as an array |
-| `GET` | `/object/{kind}/{id}` | `R` | The record, or `404` |
-| `PUT` | `/object/{kind}/{id}` | `U` | The record as replaced, or `404` |
-| `DELETE` | `/object/{kind}/{id}` | `D` | The deleted record, or `404` |
-| `GET` | `/object` | `R` | The names of your kinds |
-| `POST` | `/filter/{kind}` | `R` | The records that match |
-| `POST` | `/sort/{kind}` | `R` | The records, in order |
-| `POST` | `/page/{kind}` | `R` | One page of records |
-
-Each route takes a token with the `user` role or higher, and the permission letter in the Needs column.
-
 ## Replace a record
 
 `PUT` replaces the whole record. A field you leave out is gone afterwards:
@@ -82,7 +66,7 @@ The answer is an array of the matching records.
 
 - Each simple filter has a `field`, an `operator` (`=`, `<`, `<=`, `>` or `>=`), a `value` written as a string, and a
   `type`: `string` (the default), `number`, `date` or `boolean`.
-- `"type":"and"` on the outer object returns records that pass every filter. Without it, only the first filter counts.
+- `"type":"and"` on the outer object combines the filters, so each record matches all of them.
 - `date` values use the stored form, `2026-12-24T17:00:00Z`. `number` values are compared as decimals.
 - A filter on `id` matches the record with that id.
 - The code is in the filter service
@@ -104,15 +88,12 @@ curl -s https://datastore.data.trevorism.com/page/note \
   -d '{"page":2,"pageSize":20}'
 ```
 
-Pages start at 1, and records come in `id` order. `{"limit":10}` returns the first ten records instead. Both routes
-answer with a plain array, without a total count.
+Pages start at 1 and follow `id` order, and `{"limit":10}` returns the first ten records. Both answer with an array of
+records.
 
-## What gets stored
+## How records are stored
 
-- Kind and field names are stored in lowercase, so `dueDate` comes back as `duedate`. The `/object` routes lowercase
-  the kind for you, but `/filter`, `/sort` and `/page` use it as written, so name your kinds in lowercase.
-- A string in the form `2026-12-24T17:00:00Z` is stored as a date and comes back in the same form.
-- Nested objects and arrays are stored as JSON text and come back as strings.
-- A numeric `id` in a `POST` body stores the record under that id, replacing any record already there. A non-numeric
-  `id`, or a field named `key`, gets `400`
-  ([source on GitHub](https://github.com/trevorism/datastore/blob/master/src/main/groovy/com/trevorism/gcloud/webapi/service/CrudDatastoreRepository.groovy)).
+Kind and field names are stored in lowercase, so lowercase names read back exactly as you wrote them. Timestamps such
+as `2026-12-24T17:00:00Z` are stored as dates, so they filter and sort by time. Nested objects and arrays are kept as
+JSON text
+([source on GitHub](https://github.com/trevorism/datastore/blob/master/src/main/groovy/com/trevorism/gcloud/webapi/service/CrudDatastoreRepository.groovy)).

@@ -99,15 +99,11 @@ front-end ones to npm under `@trevorism`.
 
 ## Watching production
 
-- [testing](https://github.com/trevorism/testing) registers test suites and runs them on request.
-- [monitor](https://github.com/trevorism/monitor) runs acceptance suites on a schedule, catching breakage between
-  deploys.
-- Test runs report their results back as events, whether they're Cucumber, Cypress or Vitest suites
-  ([vitest-test-result-events](https://github.com/trevorism/vitest-test-result-events)).
-- The [health dashboard](https://health-dash.testing.trevorism.com) shows the status of each service.
+Acceptance suites run on a schedule between deploys, every test run reports its result as an event, and the
+[health dashboard](https://health-dash.testing.trevorism.com) shows the status of each service. [Testing](/docs/testing)
+covers how.
 
 ## AI agents
 
-The [mcp](https://github.com/trevorism/mcp) service is an MCP server at `https://mcp.project.trevorism.com/mcp`. An AI
-agent connects with a user's token, and its tools call the other services with that token, so the agent can do only
-what the user can.
+An MCP server lets AI agents call the platform with a user's token, so an agent can do what its user can.
+[MCP](/docs/mcp) covers connecting one.

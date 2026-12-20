@@ -27,9 +27,8 @@ that only its tokens can reach. Every API in these docs works inside one. A tena
 2. Sign in and open [/tenant](/tenant). Choose a name and, if you have one, a domain.
 3. Pay on the checkout page. Once the subscription is active, the page creates the tenant.
 
-The name needs 3 to 64 characters and can't already be taken. The domain is optional. It must be a valid domain name,
-not one under trevorism.com, and not used by another tenant. Auth puts it in the password-reset and activation emails it
-sends your users.
+Names are 3 to 64 characters, and each name and domain belongs to one tenant. The domain is optional: bring your own,
+and auth uses it in the password-reset and activation emails it sends your users.
 
 ## What you get
 
@@ -67,34 +66,6 @@ curl -s https://tenant.auth.trevorism.com/tenant/me \
 
 A token from an account on trevorism.com itself, which has no tenant, gets `204` with no body.
 
-## What the tenant page calls
-
-The [/tenant](/tenant) page sends these requests with your trevorism.com account's token. Each one needs the `user`
-role.
-
-| Method | Path | What it does |
-|---|---|---|
-| `POST` | `/subscribedtenant/availability` | Says whether a name and domain are free |
-| `POST` | `/subscribedtenant` | Reserves the name and domain for you until you pay |
-| `POST` | `/subscribedtenant/{requestId}/session` | Starts a checkout and returns its URL |
-| `POST` | `/subscribedtenant/{requestId}/tenant` | Creates the tenant once the subscription is active |
-| `GET` | `/subscribedtenant/me` | Your request and its status |
-| `GET` | `/subscribedtenant/subscription` | The state of your subscription |
-| `POST` | `/subscribedtenant/portal` | Opens billing, where you change your card or cancel |
-
-The first request reserves the name and answers `201`:
-
-```sh
-curl -s https://tenant.auth.trevorism.com/subscribedtenant \
-  -H "Authorization: Bearer $TOKEN" \
-  -H 'Content-Type: application/json' \
-  -d '{"name":"Example Notes","domain":"notes.example.com"}'
-```
-
-```json
-{"dateCreated":"2026-12-18T15:20:41.000Z","domain":"notes.example.com","id":"<request-id>","name":"Example Notes","status":"PENDING_PAYMENT"}
-```
-
 ## Billing and suspension
 
 The subscription renews monthly. Change your card or cancel from [/tenant](/tenant). If the subscription stops, because
@@ -114,12 +85,3 @@ Each of these is enforced in code:
   ([source on GitHub](https://github.com/trevorism/auth-provider/blob/master/src/main/groovy/com/trevorism/auth/controller/TokenController.groovy)).
 - The data routes choose where records live from the token's tenant, and nothing in a request can point them elsewhere
   ([source on GitHub](https://github.com/trevorism/datastore/blob/master/src/main/groovy/com/trevorism/gcloud/bean/DatastoreProvider.groovy)).
-
-## Limits
-
-- A trevorism.com account can own one tenant. A second tenant needs a second account and a second subscription.
-- There are no tenants inside a tenant. All of your app's users share it, so an app that serves several customers has
-  to keep their records apart itself.
-- Creating a tenant needs an approved trevorism.com account.
-- Tenant names and domains are unique across the platform. A name or domain held by another account's unpaid
-  reservation isn't available either.
