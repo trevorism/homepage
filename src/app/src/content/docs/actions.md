@@ -1,36 +1,27 @@
 ---
-title: Schedule calls, check thresholds, send email and prompt models
+title: Schedule calls, send email and prompt models
 nav: Actions
 section: Tasks
 order: 7
-description: Call any endpoint on a schedule, compare metrics with stored thresholds, send email, and prompt Claude or OpenAI models through one route.
+description: Call any endpoint on a schedule, send email, and prompt Claude or OpenAI models through one route.
 updated: "2026-12-20"
 services:
   - name: Schedule
     baseUrl: https://schedule.action.trevorism.com
     swagger: https://schedule.action.trevorism.com/help
     source: https://github.com/trevorism/schedule
-  - name: Threshold
-    baseUrl: https://threshold.action.trevorism.com
-    swagger: https://threshold.action.trevorism.com/help
-    source: https://github.com/trevorism/threshold
   - name: Email
     baseUrl: https://email.action.trevorism.com
     swagger: https://email.action.trevorism.com/help
     source: https://github.com/trevorism/email
-  - name: Alert
-    baseUrl: https://alert.action.trevorism.com
-    swagger: https://alert.action.trevorism.com/help
-    source: https://github.com/trevorism/alert
   - name: Chat
     baseUrl: https://chat.action.trevorism.com
     swagger: https://chat.action.trevorism.com/help
     source: https://github.com/trevorism/chat
 ---
 
-The action services act for you. They can call an endpoint later or on repeat, compare a value with stored
-thresholds, send email, and answer prompts with a language model. Each route takes a token from [Auth](/docs/auth) with
-the `user` role.
+The action services act for you. They can call an endpoint later or on repeat, send email, and answer prompts with a
+language model. Each route takes a token from [Auth](/docs/auth) with the `user` role.
 
 ## Schedule a call
 
@@ -56,28 +47,6 @@ schedule, so a scheduled call can reach that tenant's records
 ([source on GitHub](https://github.com/trevorism/schedule/blob/master/src/main/groovy/com/trevorism/gcloud/service/DefaultScheduleService.groovy)).
 `GET /api/schedule` lists schedules, and `GET`, `PUT` and `DELETE` on `/api/schedule/{id}` read, replace and remove one.
 
-## Check a value against thresholds
-
-A threshold pairs a name with an operator and a value:
-
-```sh
-curl -s https://threshold.action.trevorism.com/threshold \
-  -H "Authorization: Bearer $TOKEN" \
-  -H 'Content-Type: application/json' \
-  -d '{"name":"queue-depth","operator":">","value":100,"description":"Backlog is growing"}'
-```
-
-The operator is one of `=`, `==`, `!=`, `<>`, `<`, `<=`, `>` or `>=`. Several thresholds can share a name. Evaluate a
-value against all of them:
-
-```sh
-curl -s https://threshold.action.trevorism.com/evaluation/queue-depth/150 \
-  -H "Authorization: Bearer $TOKEN"
-```
-
-The answer is an array of the thresholds the value crosses. `POST /evaluation/{name}` with `{"metricValue":150}` does
-the same. `/threshold` and `/threshold/{id}` create, list, read, replace and delete thresholds.
-
 ## Send email
 
 ```sh
@@ -88,9 +57,6 @@ curl -s https://email.action.trevorism.com/mail \
 ```
 
 The body is sent as HTML from `noreply@trevorism.com`.
-
-`POST https://alert.action.trevorism.com/alert` with a `subject` and `body` emails the platform's alerts inbox. It
-needs the `E` permission.
 
 ## Prompt a model
 

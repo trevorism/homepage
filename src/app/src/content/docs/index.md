@@ -26,7 +26,7 @@ quickstart.
   credentials of their own.
 - [Tenants](/docs/tenants): give your app its own users and its own data, apart from every other tenant.
 - [Data](/docs/data): store JSON records, then read, replace, filter, sort and page through them.
-- [Actions](/docs/actions): call endpoints on a schedule, check thresholds, send email and prompt language models.
+- [Actions](/docs/actions): call endpoints on a schedule, send email and prompt language models.
 - [Testing](/docs/testing): register test suites, run them on demand or on a schedule, and track their results.
 - [MCP](/docs/mcp): connect an AI agent that calls the platform with a user's token.
 
