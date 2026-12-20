@@ -116,25 +116,3 @@ answer with a plain array, without a total count.
 - A numeric `id` in a `POST` body stores the record under that id, replacing any record already there. A non-numeric
   `id`, or a field named `key`, gets `400`
   ([source on GitHub](https://github.com/trevorism/datastore/blob/master/src/main/groovy/com/trevorism/gcloud/webapi/service/CrudDatastoreRepository.groovy)).
-
-## Kinds you can't use
-
-`user`, `app`, `handoffcode` and `forgotpasswordlink` hold sign-in credentials. Requests on them with a `user` or
-`tenant_admin` token get `403`
-([source on GitHub](https://github.com/trevorism/datastore/blob/master/src/main/groovy/com/trevorism/gcloud/bean/CredentialKindRule.groovy)).
-
-## How records stay in your tenant
-
-The storage service reads the `tenant` claim from your token and keeps each tenant's records in a separate namespace.
-Nothing in a request can point it at another tenant
-([source on GitHub](https://github.com/trevorism/datastore/blob/master/src/main/groovy/com/trevorism/gcloud/bean/DatastoreProvider.groovy)).
-Tokens from accounts on trevorism.com itself have no tenant, and their records share one namespace with the site's own.
-
-## Limits
-
-- A browser page on your own domain can't call the storage service, because it sends no CORS headers. Call it from your
-  server.
-- A request can filter, sort or page, but not two of those at once.
-- `GET /object/{kind}`, `/filter` and `/sort` return every matching record in one response. Use `/page` for large kinds.
-- Records that lack the field you filter or sort on are left out. So are values that can't be queried: nested objects,
-  arrays, and strings longer than 1500 bytes.
