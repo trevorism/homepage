@@ -9,9 +9,7 @@ updated: "2026-12-20"
 ---
 
 Trevorism is a microservice platform that brings pluggable enterprise functionality to small businesses and
-creators. More than 30 services work in concert, so much of what your business needs is already built. Each service
-exposes a REST interface and serves as its default implementation; your own implementation of that interface plugs in
-just the same.
+creators. More than 30 services work in concert, so common functionality like management of identities, data, and testing are already built. Each service defines a REST interface and ships a default implementation: use it as is, or plugin your own.
 
 To see how the platform fits together, start with the architecture. To call it from your app, start with the
 quickstart.
