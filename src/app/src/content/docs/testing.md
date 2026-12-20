@@ -91,16 +91,3 @@ runs the suite `hourly`, `daily` or `weekly`, catching breakage between deploys.
 
 The [health dashboard](https://health-dash.testing.trevorism.com) shows the status of each service
 ([source on GitHub](https://github.com/trevorism/health-dash)).
-
-## Routes
-
-| Method | Path | Needs | Does |
-|---|---|---|---|
-| `POST` | `/api/suite` | `C` | Registers a suite |
-| `GET` | `/api/suite` | `R` | Lists suites |
-| `GET` | `/api/suite/{id}` | `R` | Reads one suite |
-| `PUT` | `/api/suite/{id}` | `U` | Replaces a suite |
-| `DELETE` | `/api/suite/{id}` | `D` | Removes a suite |
-| `POST` | `/api/suite/{id}` | `RE` | Runs a suite |
-| `GET` | `/api/error` | `R` | Lists failures |
-| `POST` | `/api/metadata` | `C` | Disables a suite or marks it as expected to fail |
