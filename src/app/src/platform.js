@@ -6,7 +6,7 @@ export const stack = ['Groovy', 'Micronaut', 'Vue', 'Google App Engine', 'GitHub
 
 export const services = [
   { name: 'Identity', summary: 'Sign-in, roles, permissions and a separate tenant for each customer.', to: '/docs/auth' },
-  { name: 'Data', summary: 'JSON records, files and events behind simple HTTP APIs.', to: '/docs/data' },
+  { name: 'Data', summary: 'JSON records you can filter, sort and page over HTTP.', to: '/docs/data' },
   { name: 'Automation', summary: 'Scheduled calls, email and language models.', to: '/docs/actions' },
   { name: 'AI agents', summary: 'An MCP server that lets AI agents act with a user’s permissions.', to: '/docs/mcp' },
   { name: 'Delivery', summary: 'One pipeline that tests every change in its own environment.', to: '/docs/architecture#from-pull-request-to-production' },

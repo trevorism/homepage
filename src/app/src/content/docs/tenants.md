@@ -27,9 +27,8 @@ that only its tokens can reach. Every API in these docs works inside one. A tena
 2. Sign in and open [/tenant](/tenant). Choose a name and, if you have one, a domain.
 3. Pay on the checkout page. Once the subscription is active, the page creates the tenant.
 
-The name needs 3 to 64 characters and can't already be taken. The domain is optional. It must be a valid domain name,
-not one under trevorism.com, and not used by another tenant. Auth puts it in the password-reset and activation emails it
-sends your users.
+Names are 3 to 64 characters, and each name and domain belongs to one tenant. The domain is optional: bring your own,
+and auth uses it in the password-reset and activation emails it sends your users.
 
 ## What you get
 
