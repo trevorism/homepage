@@ -111,9 +111,3 @@ front-end ones to npm under `@trevorism`.
 The [mcp](https://github.com/trevorism/mcp) service is an MCP server at `https://mcp.project.trevorism.com/mcp`. An AI
 agent connects with a user's token, and its tools call the other services with that token, so the agent can do only
 what the user can.
-
-## Limits
-
-- One person builds and runs the platform, and there is no SLA.
-- Services scale to zero when idle, so the first request after a quiet period can be slow.
-- The repositories carry no license. The source is public to read.

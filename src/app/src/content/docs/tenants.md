@@ -23,7 +23,7 @@ that only its tokens can reach. Every API in these docs works inside one. A tena
 
 ## Create a tenant
 
-1. Register a trevorism.com account at [/register](/register). I approve accounts by hand.
+1. Register a trevorism.com account at [/register](/register). New accounts need approval before they can sign in.
 2. Sign in and open [/tenant](/tenant). Choose a name and, if you have one, a domain.
 3. Pay on the checkout page. Once the subscription is active, the page creates the tenant.
 
@@ -115,14 +115,13 @@ Each of these is enforced in code:
 - The data routes choose where records live from the token's tenant, and nothing in a request can point them elsewhere
   ([source on GitHub](https://github.com/trevorism/datastore/blob/master/src/main/groovy/com/trevorism/gcloud/bean/DatastoreProvider.groovy)).
 
-I have checked these for sign-in and data. Other services stay out of these docs until I have checked them too.
+These are verified for sign-in and data. Other services stay out of these docs until they are verified too.
 
 ## Limits
 
-- One person builds and runs these services, and there is no SLA. The first request after an idle period can be slow.
 - A trevorism.com account can own one tenant. A second tenant needs a second account and a second subscription.
 - There are no tenants inside a tenant. All of your app's users share it, so an app that serves several customers has
   to keep their records apart itself.
-- Creating a tenant needs a trevorism.com account, and I approve those by hand.
+- Creating a tenant needs an approved trevorism.com account.
 - Tenant names and domains are unique across the platform. A name or domain held by another account's unpaid
   reservation isn't available either.

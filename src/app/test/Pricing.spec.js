@@ -24,7 +24,10 @@ describe('Pricing', () => {
     expect(targets).toEqual(expect.arrayContaining(['/tenant', '/register', '/work-with-me']))
   })
 
-  it('states the limits plainly', () => {
-    expect(mountPricing().text()).toContain('there is no SLA')
+  it('keeps how the platform is run off the page', () => {
+    const text = mountPricing().text()
+    expect(text).not.toContain('One person')
+    expect(text).not.toContain('by hand')
+    expect(text).not.toContain('Stripe')
   })
 })
