@@ -4,11 +4,11 @@ nav: Architecture
 section: Start here
 order: 1
 description: The services behind Trevorism, what every service has in common, how requests are secured, and the pipeline that takes each change to production.
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
-Trevorism is a set of microservices, each in its own repository. They share a template, a security library and a
-deployment pipeline. This page covers each, with links to the code.
+Trevorism is a set of REST microservices, each in its own repository. They share a template, a security library and a
+deployment pipeline. This page covers them, with links to the code.
 
 ## The services
 
@@ -29,6 +29,30 @@ The full list, with each service's URL and source, comes from the registry, whic
 
 ```sh
 curl -s https://active.project.trevorism.com/api/active/service
+```
+
+## Interfaces and implementations
+
+Services expose REST interfaces. The services already built are the default
+implementations of those interfaces. A new service seamlessly plugs in to the platform if it implements an existing interface.
+
+Interfaces are layered, general over specific, to keep them small, simple, and focused. For example, Datastore, BigQuery, Memory and Bucket share one
+object interface over different kinds of storage. Data implements it once more across all of them, choosing a
+store with `datasource`, and adds what spans stores, such as joins and aggregations:
+
+```text
+data            one interface over every store, plus joins and aggregations
+├── datastore   JSON records
+├── bigquery    tables for analysis
+├── memory      records held in memory
+└── bucket      files
+```
+
+The same request reaches a store directly or through data:
+
+```sh
+curl -s https://datastore.data.trevorism.com/object/note -H "Authorization: Bearer $TOKEN"
+curl -s "https://data.trevorism.com/object/note?datasource=datastore" -H "Authorization: Bearer $TOKEN"
 ```
 
 ## What the services share
@@ -71,7 +95,7 @@ Map<String, Object> create(String kind, @Body Map<String, Object> data) {
 }
 ```
 
-A route without `@Secure` is public, so every new route needs a decision.
+Public routes, such as `GET /ping`, leave the annotation off.
 
 A service calling another signs in as an app with its own client id and secret.
 [secure-http-utils](https://github.com/trevorism/secure-http-utils) gets and attaches that token. Browser

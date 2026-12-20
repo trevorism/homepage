@@ -5,14 +5,14 @@
     <PageHero
       compact
       eyebrow="Work with us"
-      title="Hire us to build on a platform that already runs"
-      tagline="The foundation is already live, so the work goes into what is specific to your project."
+      title="Hire us to build your app or platform"
+      tagline="We've built secure, low cost software since 2017"
       :image="glassBuilding"
     ></PageHero>
 
     <div class="container mx-auto max-w-2xl px-6 py-12">
       <p class="mb-8 text-lg text-slate-700">
-        Tell us what it should do. We read every request and reply by email. Only your email is required.
+        Tell us your business problem and we'll reply with a custom solution.
       </p>
 
       <p v-if="submitted" class="work-with-us-thanks rounded-md bg-green-50 p-6 text-lg">
@@ -23,7 +23,7 @@
         <va-input v-model="form.email" type="email" label="Email" maxlength="254" />
         <va-input v-model="form.name" label="Your name" maxlength="100" />
         <va-input v-model="form.business" label="Company or project" maxlength="500" />
-        <va-textarea v-model="form.task" label="What do you want built?" maxlength="2000" autosize />
+        <va-textarea v-model="form.task" label="How can we help?" maxlength="2000" autosize />
         <div class="honeypot" aria-hidden="true">
           <label for="website">Website</label>
           <input id="website" v-model="form.website" type="text" name="website" tabindex="-1" autocomplete="off" />

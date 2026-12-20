@@ -4,7 +4,7 @@ nav: Data
 section: Tasks
 order: 6
 description: Create, read, replace and delete JSON records by kind, then filter, sort and page through them. The tenant in your token decides which records you see.
-updated: "2026-12-19"
+updated: "2026-12-20"
 services:
   - name: Storage
     baseUrl: https://datastore.data.trevorism.com
@@ -20,6 +20,10 @@ The storage service keeps JSON records for you. You choose a kind, such as `note
 gets a numeric `id`, and you can read, replace or delete it, or filter, sort and page through the kind. The tenant in
 your token decides which records you see. Storage: [Swagger](https://datastore.data.trevorism.com/help),
 [source on GitHub](https://github.com/trevorism/datastore).
+
+Storage is one implementation of the platform's object interface. The data service implements the same interface across
+every store and adds joins and aggregations; [the architecture](/docs/architecture#interfaces-and-implementations) shows
+how they fit.
 
 ## Create a record
 

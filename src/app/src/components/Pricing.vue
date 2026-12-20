@@ -5,8 +5,8 @@
     <PageHero
       compact
       eyebrow="Pricing"
-      title="Read it for free. Build on it for $10 a month."
-      tagline="The source, docs and API specs are public. A tenant gives your app its own space on the live platform."
+      title="Try it for free. Build on it for $10 a month."
+      tagline="A tenant gives your app its own space on the live platform."
       :image="dollars"
     ></PageHero>
 

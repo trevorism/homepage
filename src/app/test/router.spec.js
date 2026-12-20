@@ -86,6 +86,6 @@ describe('router', () => {
 
   it('titles the browser tab after the page it navigates to', async () => {
     await router.push('/docs')
-    expect(document.title).toBe('Trevorism docs: a reference platform for sign-in, tenants and data')
+    expect(document.title).toBe('Trevorism docs')
   })
 })

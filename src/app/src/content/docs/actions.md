@@ -1,9 +1,9 @@
 ---
-title: Schedule calls, send email and prompt models
+title: Script Platform Actions
 nav: Actions
 section: Tasks
 order: 7
-description: Call any endpoint on a schedule, send email, and prompt Claude or OpenAI models through one route.
+description: Call any endpoint on a schedule, send emails, and prompt LLM models.
 updated: "2026-12-20"
 services:
   - name: Schedule
