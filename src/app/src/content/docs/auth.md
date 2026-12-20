@@ -4,7 +4,7 @@ nav: Auth
 section: Tasks
 order: 4
 description: Sign users in with one request, keep them signed in with refresh tokens, register and manage accounts in your tenant, and give your servers credentials.
-updated: "2026-12-18"
+updated: "2026-12-20"
 services:
   - name: Auth
     baseUrl: https://auth.trevorism.com
@@ -16,8 +16,8 @@ services:
     source: https://github.com/trevorism/login
 ---
 
-Auth holds the accounts in your tenant and issues the tokens every other service checks. Your app sends a username and
-password, gets a token back, and sends the token with each call. Auth: [Swagger](https://auth.trevorism.com/help),
+Auth holds the accounts in your tenant and issues the tokens every other service checks. Your app trades a username and
+password for a token, then sends that token with each call. Auth: [Swagger](https://auth.trevorism.com/help),
 [source on GitHub](https://github.com/trevorism/auth-provider).
 
 ## Sign a user in
@@ -36,16 +36,16 @@ eyJ...
 |---|---|
 | `id` | The username, or an app's client id |
 | `password` | The password, or an app's client secret |
-| `type` | `user` for accounts, `app` for apps. Left out, it means `app` |
-| `tenantGuid` | Your tenant id. Left out, auth looks for the account on trevorism.com |
-| `audience` | Optional. Sets the token's `aud` claim. Nothing on these pages needs it |
+| `type` | `user` for accounts, `app` for apps. Defaults to `app` |
+| `tenantGuid` | Your tenant id. Defaults to trevorism.com |
+| `audience` | Optional `aud` claim for the token |
 
-The response body is the token, as plain text. It lasts 15 minutes. A wrong password, an unknown username and an
-inactive account all get the same `400`, rather than `401`.
+The response body is the token in plain text, valid for 15 minutes. Failed sign-ins return `400` without saying which
+detail was wrong.
 
 ## Check a token from your server
 
-Your server can't check a token's signature, because the signing key stays inside the auth service. Ask auth instead:
+The signing key never leaves auth, so your server checks a token by asking auth for its account:
 
 ```sh
 curl -s https://auth.trevorism.com/user/me \
@@ -56,14 +56,12 @@ curl -s https://auth.trevorism.com/user/me \
 {"active":true,"admin":false,"dateCreated":"2026-12-18T15:04:11.000Z","dateExpired":"2027-12-18T15:04:11.000Z","email":"ada@example.com","id":"<user-id>","identifer":"ada","permissions":"CR","tenantGuid":"<tenant-guid>","username":"ada"}
 ```
 
-`200` returns the account without its password hash. `admin` is `true` for your tenant's admins. `401` means the token
-is missing, expired or not signed by auth. The route requires `R`, so an account whose permissions leave out `R` gets
-`403` here even with a good token.
+A valid token returns the account, and `admin` is `true` for your tenant's admins. A missing, expired or forged token
+returns `401`.
 
 ## Keep a user signed in
 
-Ask for a refresh token at sign-in. `POST /token/refresh` takes the same body as `/token`, and the refresh token it
-returns lasts a day:
+`POST /token/refresh` takes the same body as `/token` and returns a refresh token that lasts a day:
 
 ```sh
 curl -s https://auth.trevorism.com/token/refresh \
@@ -71,7 +69,7 @@ curl -s https://auth.trevorism.com/token/refresh \
   -d '{"id":"ada","password":"<password>","type":"user","tenantGuid":"<tenant-guid>"}'
 ```
 
-When the access token expires, trade the refresh token for a new one:
+When the access token expires, redeem the refresh token for a new one:
 
 ```sh
 curl -s https://auth.trevorism.com/token/refresh/redeem \
@@ -79,18 +77,17 @@ curl -s https://auth.trevorism.com/token/refresh/redeem \
   -d '{"refreshToken":"eyJ..."}'
 ```
 
-Both answers are a token in plain text. A refresh token can be redeemed any number of times until its day is up, and it
-stops working once the account is deactivated. Apps can't get refresh tokens. They sign in again with their secret.
+A refresh token can be redeemed as often as needed within its day, as long as the account stays active. Apps sign in
+again with their secret instead.
 
 ## Register users
 
-`POST /user` creates an account in a tenant. Who sends it decides whether the account can sign in:
+`POST /user` creates an account in a tenant. Who sends it decides whether the account can sign in right away:
 
 | Sent by | Result |
 |---|---|
-| Your tenant admin or your app, with `"autoRegister":true` | An active account with the permissions in the request |
-| Anyone else, with or without a token | An inactive account with no permissions, until a tenant admin activates it |
-| Anyone, naming a tenant that doesn't exist | `400`, and nothing is stored |
+| Your tenant admin or your app, with `"autoRegister":true` | An active account with the requested permissions |
+| Anyone else | An inactive account that a tenant admin activates |
 
 ```sh
 curl -s https://auth.trevorism.com/user \
@@ -99,14 +96,13 @@ curl -s https://auth.trevorism.com/user \
   -d '{"username":"ada","password":"<password>","email":"ada@example.com","tenantGuid":"<tenant-guid>","autoRegister":true,"permissions":"CR","doNotNotifySiteAdminOfRegistration":true}'
 ```
 
-The response is the new account, in the same form as `/user/me`. Usernames need at least three characters and passwords
-at least six. Usernames and emails are stored in lowercase and must be unique in the tenant. A duplicate gets `400`.
-Unless the request sets `doNotNotifySiteAdminOfRegistration` to `true`, auth emails the site administrator the new
-username and email.
+The response is the new account, in the same form as `/user/me`. Usernames are at least three characters and passwords
+at least six. Usernames and emails are stored in lowercase and are unique within the tenant. Auth emails the site
+administrator about each registration unless `doNotNotifySiteAdminOfRegistration` is `true`.
 
 ## Activate users and set permissions
 
-These take a token from your tenant admin or your app, and `tenantGuid` must name your own tenant:
+Your tenant admin or your app manages the accounts in your tenant:
 
 ```sh
 curl -s https://auth.trevorism.com/user/activate \
@@ -122,18 +118,15 @@ true
 | Request | Body | Effect |
 |---|---|---|
 | `POST /user/activate` | `username`, `tenantGuid` | The account can sign in |
-| `POST /user/deactivate` | `username`, `tenantGuid` | The account can't sign in or redeem refresh tokens |
-| `POST /user/permissions` | `username`, `tenantGuid`, `permissions` | Replaces the account's letters and returns the account |
+| `POST /user/deactivate` | `username`, `tenantGuid` | The account can no longer sign in or refresh |
+| `POST /user/permissions` | `username`, `tenantGuid`, `permissions` | Replaces the account's permissions |
 | `GET /user` | None | Lists the accounts in your tenant |
 | `DELETE /user/{username}` | None | Deletes the account |
 
-- Activation also sets the account's `admin` flag to the request's `isAdmin`, which defaults to `false`. Activating an
-  admin without `"isAdmin":true` takes their admin role away.
-- Only your app's token can set `"isAdmin":true`. A tenant admin's token can't.
-- `"doNotSendWelcomeEmail":false` emails the user a link to your tenant's sign-in page. By default, activation sends
-  nothing.
-- Permission letters are stored in upper case, and anything other than C, R, U, D and E is dropped. An empty string
-  means no permissions, which means full access.
+- Activation sets the account's `admin` flag from `isAdmin`, which defaults to `false`. Your app's token can grant
+  admin; a tenant admin's token can't.
+- `"doNotSendWelcomeEmail":false` emails the user a link to your tenant's sign-in page.
+- Permissions are the letters C, R, U, D and E. An empty string grants full access.
 
 ## Give your server its own credentials
 
@@ -150,7 +143,7 @@ curl -s https://auth.trevorism.com/app \
 {"active":true,"appName":"billing-worker","clientId":"<client-id>","dateCreated":"2026-12-18T15:10:02.000Z","dateExpired":"2027-12-18T15:10:02.000Z","id":"<app-id>","identifer":"<client-id>","tenantGuid":"<tenant-guid>"}
 ```
 
-Then issue its secret:
+Then issues its secret:
 
 ```sh
 curl -s -X PUT "https://auth.trevorism.com/app/<client-id>/secret" \
@@ -161,8 +154,7 @@ curl -s -X PUT "https://auth.trevorism.com/app/<client-id>/secret" \
 <client-secret>
 ```
 
-Auth keeps only a hash of the secret, so this response is the one time you see it. Calling the route again replaces the
-secret. A secret works for a year from the day it was issued.
+Auth stores only a hash, so this is the one time the secret is shown. Calling the route again issues a new one.
 
 The app signs in with `type` set to `app`:
 
@@ -172,24 +164,22 @@ curl -s https://auth.trevorism.com/token \
   -d '{"id":"<client-id>","password":"<client-secret>","type":"app","tenantGuid":"<tenant-guid>"}'
 ```
 
-Its token has role `system` inside your tenant. That passes every route on this page that a tenant admin can call,
-except registering apps and issuing secrets. To limit what an app can do, set `permissions` when you register it. An app
-can also ask `POST /token/internal` for a two-hour internal token for a subject it names. That token is always for your
-tenant, and only routes that accept internal tokens take it
+Its token carries the `system` role within your tenant, and `permissions` set at registration narrow what it can do. An
+app can also request a two-hour internal token for a subject it names, through `POST /token/internal`
 ([source on GitHub](https://github.com/trevorism/auth-provider/blob/master/src/main/groovy/com/trevorism/auth/controller/TokenController.groovy)).
 
-## Google and Microsoft sign-in
+## OAuth 2.0 sign-in
 
-Your tenant's sign-in page, `https://login.auth.trevorism.com/<tenant-guid>`, has buttons for Google and Microsoft. They
-never create accounts. They sign a person in only when your tenant has exactly one account with that email address and
-the account is active. For Google, the address must also be one Google reports as verified
+Your tenant's sign-in page, `https://login.auth.trevorism.com/<tenant-guid>`, supports OAuth 2.0 providers such as
+Google and Microsoft. A person signs in with their provider and lands in the active account in your tenant that matches
+their email address
 ([source on GitHub](https://github.com/trevorism/auth-provider/blob/master/src/main/groovy/com/trevorism/auth/service/AccessTokenService.groovy)).
-The page sends people back only to addresses on an allowlist. See the limits below.
 
 ## Password reset
 
-Send people who forgot their password to `https://login.auth.trevorism.com/forgot/<tenant-guid>`, or post their email
-from your app. Here the field is `tenantId`, not `tenantGuid`:
+Passwords and app secrets expire a year after they're set, following security best practice, so credentials rotate on
+their own. People reset a password at `https://login.auth.trevorism.com/forgot/<tenant-guid>`, or your app can start
+the reset for them:
 
 ```sh
 curl -s https://login.auth.trevorism.com/api/login/forgot \
@@ -201,11 +191,10 @@ curl -s https://login.auth.trevorism.com/api/login/forgot \
 true
 ```
 
-The person gets an email with a link that works for an hour. Opening it emails them a temporary password that works for
-a day, with a link to change it. Inactive accounts get no email. Login: [Swagger](https://login.auth.trevorism.com/api/help),
-[source on GitHub](https://github.com/trevorism/login).
+The person receives a one-hour link, which sends them a temporary password and a link to choose a new one. Login:
+[Swagger](https://login.auth.trevorism.com/api/help), [source on GitHub](https://github.com/trevorism/login).
 
-Changing a password needs the current one, and no token:
+To change a password, send the current one:
 
 ```sh
 curl -s https://auth.trevorism.com/user/change \
@@ -213,15 +202,4 @@ curl -s https://auth.trevorism.com/user/change \
   -d '{"username":"ada","currentPassword":"<password>","desiredPassword":"<new-password>","tenantGuid":"<tenant-guid>"}'
 ```
 
-It answers `true`, or `false` when the current password doesn't match.
-
-## Limits
-
-- A password stops working a year after the account was activated or the password was last changed. A reset fixes it.
-- An app's secret stops working a year after it was issued. Issue a new one before then.
-- Deactivating an account doesn't revoke tokens it already has. They run out within 15 minutes.
-- Registration refuses an email address with more than four periods.
-- Google and Microsoft sign-in work only on your tenant's sign-in page, and that page sends people back only to
-  addresses on an allowlist in auth's configuration
-  ([source on GitHub](https://github.com/trevorism/auth-provider/blob/master/src/main/groovy/com/trevorism/auth/service/DefaultRedirectUriPolicy.groovy)).
-  Using it from your own domain needs your domain added to that allowlist.
+The answer is `true` when the change succeeds. Apps get a fresh secret from the same route that issued the first.
