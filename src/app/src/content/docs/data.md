@@ -36,22 +36,6 @@ curl -s https://datastore.data.trevorism.com/object/note \
 
 The answer is `201` with the stored record, including the numeric `id` it was given.
 
-## Routes
-
-| Method | Path | Needs | Returns |
-|---|---|---|---|
-| `POST` | `/object/{kind}` | `C` | The new record, with `201` |
-| `GET` | `/object/{kind}` | `R` | Every record of the kind, as an array |
-| `GET` | `/object/{kind}/{id}` | `R` | The record, or `404` |
-| `PUT` | `/object/{kind}/{id}` | `U` | The record as replaced, or `404` |
-| `DELETE` | `/object/{kind}/{id}` | `D` | The deleted record, or `404` |
-| `GET` | `/object` | `R` | The names of your kinds |
-| `POST` | `/filter/{kind}` | `R` | The records that match |
-| `POST` | `/sort/{kind}` | `R` | The records, in order |
-| `POST` | `/page/{kind}` | `R` | One page of records |
-
-Each route takes a token with the `user` role or higher, and the permission letter in the Needs column.
-
 ## Replace a record
 
 `PUT` replaces the whole record. A field you leave out is gone afterwards:

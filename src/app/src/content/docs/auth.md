@@ -215,32 +215,6 @@ curl -s https://auth.trevorism.com/user/change \
 
 It answers `true`, or `false` when the current password doesn't match.
 
-## Routes
-
-| Method | Path | Who can call it |
-|---|---|---|
-| `POST` | `/token` | Anyone with credentials |
-| `POST` | `/token/refresh` | Anyone with a user's credentials |
-| `POST` | `/token/refresh/redeem` | Anyone with a refresh token |
-| `POST` | `/token/internal` | `system` |
-| `POST` | `/user` | Anyone. The caller decides the result, as above |
-| `POST` | `/user/change` | Anyone with the current password |
-| `GET` | `/user/me` | `user` with `R` |
-| `GET` | `/user/{id}` | `user` with `R` |
-| `GET` | `/user` | `tenant_admin` |
-| `POST` | `/user/activate` | `tenant_admin` |
-| `POST` | `/user/deactivate` | `tenant_admin` |
-| `POST` | `/user/permissions` | `tenant_admin` |
-| `DELETE` | `/user/{username}` | `tenant_admin` |
-| `POST` | `/app` | `tenant_admin`, but not apps |
-| `PUT` | `/app/{clientId}/secret` | `tenant_admin`, but not apps |
-| `GET` | `/app` | `tenant_admin` |
-| `GET` | `/app/{id}` | `tenant_admin` |
-| `DELETE` | `/app/{id}` | `tenant_admin` |
-
-Each role is the lowest that passes, and higher roles pass too. The other routes in Swagger serve the trevorism.com
-sign-in page.
-
 ## Limits
 
 - A password stops working a year after the account was activated or the password was last changed. A reset fixes it.
