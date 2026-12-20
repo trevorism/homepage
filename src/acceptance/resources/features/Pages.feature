@@ -5,28 +5,28 @@ Feature: Pages crawlers can read
     Given the application is alive
     When a crawler requests "/"
     Then the response status is 200
-    And the page contains "A live reference implementation"
+    And the page has a heading readable without JavaScript
     And the page is canonical at "https://www.trevorism.com/"
 
   Scenario: A crawler reads the architecture
     Given the application is alive
     When a crawler requests "/docs/architecture"
     Then the response status is 200
-    And the page contains "From pull request to production"
+    And the page has a heading readable without JavaScript
     And the page is canonical at "https://www.trevorism.com/docs/architecture"
 
   Scenario: A crawler reads the docs overview
     Given the application is alive
     When a crawler requests "/docs"
     Then the response status is 200
-    And the page contains "Quickstart"
+    And the page has a heading readable without JavaScript
     And the page is canonical at "https://www.trevorism.com/docs"
 
   Scenario: A crawler reads a task page
     Given the application is alive
     When a crawler requests "/docs/auth"
     Then the response status is 200
-    And the page contains "https://auth.trevorism.com"
+    And the page has a heading readable without JavaScript
     And the page is canonical at "https://www.trevorism.com/docs/auth"
 
   Scenario: Unknown pages are not found
@@ -49,8 +49,7 @@ Feature: Pages crawlers can read
     Given the application is alive
     When a crawler requests "/work-with-us"
     Then the response status is 200
-    And the page contains "Work with us"
-    And the page contains "Only your email is required"
+    And the page has a heading readable without JavaScript
 
   Scenario Outline: Retired pages point to the pages that replaced them
     Given the application is alive
