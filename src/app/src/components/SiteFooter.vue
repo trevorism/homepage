@@ -33,7 +33,7 @@ const columns = [
     ]
   },
   {
-    name: 'Check it',
+    name: 'Resources',
     links: [
       { href: STATUS_URL, text: 'Status' },
       { href: REGISTRY_URL, text: 'Service registry' },
