@@ -58,11 +58,11 @@ const plans = [
     note: 'Requires a free trevorism.com account.'
   },
   {
-    name: 'Work with me',
+    name: 'Work with us',
     price: 'Quoted',
-    includes: 'I build what your business needs on the platform.',
-    action: 'Tell me about it',
-    to: '/work-with-me'
+    includes: 'We build what your business needs on the platform.',
+    action: 'Tell us about it',
+    to: '/work-with-us'
   }
 ]
 

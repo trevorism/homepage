@@ -15,7 +15,7 @@
         a complex change to the code base, or necessitates the inclusion of some new frameworks or libraries.
         When this is the case, some developers begin by writing code, hoping whatever springs to mind will work.
         Of course, this approach is wrong, and it blows up in programmers' faces in the form of a lot of
-        deleted code and wasted effort. I hope to convince you that coding first, in a specific way, can reap huge
+        deleted code and wasted effort. Coding first, in a specific way, can reap huge
         benefits.
       </p>
 
@@ -26,7 +26,7 @@
         the developer into a design step. Waterfall, Test Driven Development(TDD), Rational Unified
         Process(RUP),
         Feature Driven Development(FDD) are all contrasting schools of thought on the development process,
-        but each includes a design step. While there are these are popular, and there are many others, I submit
+        but each includes a design step. These are popular, and there are many others, but this article proposes
         a new one: Prototype Driven Development(PDD).
       </p>
 
@@ -84,7 +84,7 @@
       <p class="mb-2">
         In an ideal scenario, the design of the prototype scales well, and a development
         team  can incrementally improve the prototype until its completed. If design discussion yields some issues
-        with the prototype, I suggest first redesigning the prototype, then repeating the PDD steps. When
+        with the prototype, first redesign the prototype, then repeat the PDD steps. When
         you  are happy with your prototype design, you can use you favorite established development methodology,
         (e.g TDD) to complete the module. It is at this stage that you can focus on using the technologies the
         right way, making the code clean and elegant. Development becomes almost too easy by employing this

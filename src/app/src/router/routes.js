@@ -5,7 +5,7 @@ import ChangePassword from "../components/ChangePassword.vue";
 import Register from "../components/Register.vue";
 import Apps from "../components/Apps.vue";
 import Pricing from "../components/Pricing.vue";
-import WorkWithMe from "../components/WorkWithMe.vue";
+import WorkWithUs from "../components/WorkWithUs.vue";
 import Sponsor from "../components/Sponsor.vue";
 import About from "../components/About.vue";
 import DocsPage from "../components/DocsPage.vue";
@@ -64,17 +64,17 @@ export const pageRoutes = [
         name: 'About',
         component: About,
         meta: {
-            title: 'About Trevor | Trevorism',
-            description: 'Trevor builds and runs Trevorism, a reference microservice platform in production since 2017, with all of its source on GitHub.'
+            title: 'About Trevorism | Trevorism',
+            description: 'Trevorism LLC builds and operates Trevorism, a reference microservice platform in production since 2017, with all of its source on GitHub.'
         }
     },
     {
-        path: '/work-with-me',
-        name: 'WorkWithMe',
-        component: WorkWithMe,
+        path: '/work-with-us',
+        name: 'WorkWithUs',
+        component: WorkWithUs,
         meta: {
-            title: 'Work with me | Trevorism',
-            description: 'Want software built on the Trevorism platform? Tell me what it should do and I will reply by email.'
+            title: 'Work with us | Trevorism',
+            description: 'Want software built on the Trevorism platform? Tell us what it should do and we will reply by email.'
         }
     },
     {
@@ -130,8 +130,9 @@ export const appRoutes = [
 ]
 
 export const redirectRoutes = [
-    { path: '/contact', redirect: '/work-with-me' },
-    { path: '/assessment', redirect: '/work-with-me' },
+    { path: '/work-with-me', redirect: '/work-with-us' },
+    { path: '/contact', redirect: '/work-with-us' },
+    { path: '/assessment', redirect: '/work-with-us' },
     { path: '/services', redirect: '/pricing' },
     { path: '/no-lock-in', redirect: '/docs' },
     { path: '/ai', redirect: '/docs' },

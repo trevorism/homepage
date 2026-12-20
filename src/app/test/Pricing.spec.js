@@ -21,7 +21,7 @@ describe('Pricing', () => {
     const targets = mountPricing()
       .findAllComponents(RouterLinkStub)
       .map((link) => link.props('to'))
-    expect(targets).toEqual(expect.arrayContaining(['/tenant', '/register', '/work-with-me']))
+    expect(targets).toEqual(expect.arrayContaining(['/tenant', '/register', '/work-with-us']))
   })
 
   it('keeps how the platform is run off the page', () => {

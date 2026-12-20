@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import axios from 'axios'
-import WorkWithMe from '../src/components/WorkWithMe.vue'
+import WorkWithUs from '../src/components/WorkWithUs.vue'
 
 const field = {
   props: ['modelValue', 'label'],
@@ -17,9 +17,9 @@ const stubs = {
   'va-alert': { template: '<div class="alert"><slot /></div>' }
 }
 
-const THANKS = "Thanks. I'll read this and reply by email."
+const THANKS = "Thanks. We'll read this and reply by email."
 
-const mountForm = () => mount(WorkWithMe, { global: { stubs } })
+const mountForm = () => mount(WorkWithUs, { global: { stubs } })
 
 const fill = async (wrapper, answers) => {
   for (const [label, value] of Object.entries(answers)) {
@@ -34,7 +34,7 @@ const completeAnswers = {
   'What do you want built?': 'An API for wholesale orders'
 }
 
-describe('WorkWithMe.vue', () => {
+describe('WorkWithUs.vue', () => {
   beforeEach(() => {
     vi.spyOn(axios, 'post').mockResolvedValue({ status: 202 })
   })
