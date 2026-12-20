@@ -115,8 +115,6 @@ Each of these is enforced in code:
 - The data routes choose where records live from the token's tenant, and nothing in a request can point them elsewhere
   ([source on GitHub](https://github.com/trevorism/datastore/blob/master/src/main/groovy/com/trevorism/gcloud/bean/DatastoreProvider.groovy)).
 
-These are verified for sign-in and data. Other services stay out of these docs until they are verified too.
-
 ## Limits
 
 - A trevorism.com account can own one tenant. A second tenant needs a second account and a second subscription.
