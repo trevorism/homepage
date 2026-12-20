@@ -31,7 +31,7 @@ const completeAnswers = {
   Email: 'pat@example.com',
   'Your name': 'Pat',
   'Company or project': 'Order tracker',
-  'What do you want built?': 'An API for wholesale orders'
+  'How can we help?': 'An API for wholesale orders'
 }
 
 describe('WorkWithUs.vue', () => {
@@ -45,7 +45,7 @@ describe('WorkWithUs.vue', () => {
 
   it('asks only what a first reply needs', () => {
     const labels = mountForm().findAll('[data-label]').map((input) => input.attributes('data-label'))
-    expect(labels).toEqual(['Email', 'Your name', 'Company or project', 'What do you want built?'])
+    expect(labels).toEqual(['Email', 'Your name', 'Company or project', 'How can we help?'])
   })
 
   it('asks for a valid email before sending anything', async () => {

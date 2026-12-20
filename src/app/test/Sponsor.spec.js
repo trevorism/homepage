@@ -8,7 +8,7 @@ describe('Sponsor', () => {
   it('offers the one-time payment form', () => {
     const wrapper = mount(Sponsor, { global: { stubs } })
 
-    expect(wrapper.text()).toContain('Payments go through Stripe')
+    expect(wrapper.text()).toContain('routed to Stripe')
     expect(wrapper.findComponent({ name: 'Stripe' }).exists()).toBe(true)
   })
 })

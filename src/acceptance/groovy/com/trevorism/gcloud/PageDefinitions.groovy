@@ -51,6 +51,10 @@ Then(~/^the page contains "([^"]*)"$/) { String text ->
     assert responseBody.contains(text)
 }
 
+Then(~/^the page has a heading readable without JavaScript$/) { ->
+    assert responseBody =~ /<h1[^>]*>\s*[^<\s]/
+}
+
 Then(~/^the page does not contain "([^"]*)"$/) { String text ->
     assert !responseBody.contains(text)
 }

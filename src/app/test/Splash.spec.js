@@ -14,8 +14,8 @@ const linkTargets = (wrapper, selector) =>
 describe('Splash', () => {
   it('introduces the platform as pluggable microservices', () => {
     const hero = mountHome().find('.page-hero')
-    expect(hero.find('h1').text()).toBe('The foundation every app needs')
-    expect(hero.text()).toContain('Pluggable microservices')
+    expect(hero.find('h1').text()).toBe('The foundation for every app')
+    expect(hero.text()).toContain('pluggable microservice platform')
   })
 
   it('sends visitors to the docs first and the source second', () => {

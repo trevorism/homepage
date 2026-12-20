@@ -98,8 +98,8 @@ const note = await noteResponse.json()
 
 ## Where to go next
 
-The token above belongs to your tenant's admin. Next, give your users and your servers accounts of their own, each with
-the permissions it needs.
+The token above belongs to your tenant's admin. Next, give your users and servers their own accounts
+and the permissions they need.
 
 - [Auth](/docs/auth): accounts for your users and credentials for your servers.
 - [Data](/docs/data): replace, filter, sort and page through records.

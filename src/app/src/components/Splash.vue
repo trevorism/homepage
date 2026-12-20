@@ -3,9 +3,9 @@
     <HeaderBar :local="true"></HeaderBar>
 
     <PageHero
-      eyebrow="A live reference implementation"
-      title="The foundation every app needs"
-      tagline="Pluggable microservices that bring enterprise functionality to small businesses and creators. In production since 2017, with all of the source on GitHub."
+      eyebrow="Trevorism"
+      title="The foundation for every app"
+      tagline="A pluggable microservice platform that brings enterprise functionality to small businesses and creators. In production since 2017 and open source."
       :image="glassBuilding"
     >
       <router-link to="/docs" class="hero-primary button-primary">Explore the docs</router-link>
@@ -16,8 +16,8 @@
       <p class="section-eyebrow">The platform</p>
       <h2 class="section-title mb-3">A microservice architecture</h2>
       <p class="mb-10 max-w-2xl text-lg text-slate-600">
-        Each capability is an independent service with its own API and deployment, secured by the same JWT. Plug in the
-        ones you need.
+        Each capability is an independent service behind a REST interface, secured by a JWT. These services are the
+        default implementations; build your own against the same interface and it plugs straight in.
       </p>
       <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <li v-for="service in services" :key="service.name">
@@ -42,8 +42,8 @@
       <div class="container mx-auto px-6 py-14 sm:py-20">
         <h2 class="mb-4 max-w-2xl text-2xl font-bold leading-tight sm:text-3xl">How it’s built</h2>
         <p class="mb-6 max-w-2xl text-lg text-slate-300">
-          Services share a template, a security library and a deployment pipeline. Each pull request is tested in its own
-          environment before it reaches production.
+          A new service is created and continuously deployed at the press of a button, so ideas reach production fast.
+          Bring your own stack, or start from the defaults below.
         </p>
         <p class="mb-8 text-sm text-slate-400">{{ stack.join(' · ') }}</p>
         <router-link to="/docs/architecture" class="font-semibold text-sky-300 hover:underline">Read the architecture →</router-link>
