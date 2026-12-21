@@ -36,6 +36,22 @@ class NotFoundRouteControllerTest {
     }
 
     @Test
+    void testMarkdownCopiesAreServed() {
+        def response = controller.forward(HttpRequest.GET("/docs/auth.md"))
+        assert response.status == HttpStatus.OK
+        assert (response.body() as StreamedFile).inputStream.text.startsWith("# Auth")
+    }
+
+    @Test
+    void testMissingMarkdownCopiesGetAnEmptyNotFound() {
+        [HttpRequest.GET("/docs/missing.md"), HttpRequest.POST("/docs/auth.md", "")].each {
+            def response = controller.forward(it)
+            assert response.status == HttpStatus.NOT_FOUND, it.toString()
+            assert !response.body(), it.toString()
+        }
+    }
+
+    @Test
     void testRequestsForFilesAndApisGetAnEmptyNotFound() {
         [
                 HttpRequest.GET("/api/missing"),

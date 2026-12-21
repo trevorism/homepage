@@ -9,6 +9,7 @@ String crawlerUserAgent = "Mozilla/5.0 (compatible; ClaudeBot/1.0)"
 int responseStatus
 String responseBody
 String responseLocation
+String responseContentType
 
 def send = { String method, String path, boolean followRedirects, String jsonBody ->
     HttpURLConnection connection = new URL("${baseUrl}${path}").openConnection() as HttpURLConnection
@@ -23,6 +24,7 @@ def send = { String method, String path, boolean followRedirects, String jsonBod
     }
     responseStatus = connection.responseCode
     responseLocation = connection.getHeaderField("Location")
+    responseContentType = connection.contentType
     InputStream stream = responseStatus < 400 ? connection.inputStream : connection.errorStream
     responseBody = stream?.text ?: ""
 }
@@ -67,6 +69,14 @@ Then(~/^the page's stylesheet carries the header bar's styles$/) { ->
     String stylesheetPath = (responseBody =~ /href="(\/assets\/[^"]+\.css)"/)[0][1]
     String stylesheet = new URL("${baseUrl}${stylesheetPath}").text
     assert stylesheet.contains(".mini-menu[data-v-")
+}
+
+Then(~/^the page describes itself with structured data$/) { ->
+    assert responseBody.contains('<script type="application/ld+json">')
+}
+
+Then(~/^the response is UTF-8 Markdown$/) { ->
+    assert responseContentType == "text/markdown; charset=utf-8"
 }
 
 Then(~/^the page is not indexed$/) { ->

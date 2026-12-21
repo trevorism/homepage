@@ -9,6 +9,8 @@ import { routes } from './router/routes.js'
 
 export { pageRoutes, appRoutes, redirectRoutes, notFoundRoute } from './router/routes.js'
 export { headTags, noindexHeadTags, pageFile, sitemap } from './seo.js'
+export { docs, docSections } from './docs.js'
+export { llmsTxt, markdownCopy } from './llms.js'
 
 export async function render(path) {
   const router = createRouter({ history: createMemoryHistory(), routes })

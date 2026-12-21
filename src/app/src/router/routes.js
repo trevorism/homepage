@@ -24,7 +24,12 @@ const articleRoutes = articles.map((article) => ({
     path: article.path,
     name: article.name,
     component: articleComponents[article.name],
-    meta: { title: `${article.title} | Trevorism`, description: article.description }
+    meta: {
+        title: `${article.title} | Trevorism`,
+        description: article.description,
+        schemaType: 'Article',
+        headline: article.title
+    }
 }))
 
 const docRoutes = docs.map((doc) => ({
@@ -35,7 +40,10 @@ const docRoutes = docs.map((doc) => ({
     meta: {
         title: doc.metaTitle ?? `${doc.title} | Trevorism Docs`,
         description: doc.description,
-        updated: doc.updated
+        updated: doc.updated,
+        schemaType: 'TechArticle',
+        headline: doc.title,
+        markdownPath: doc.markdownPath
     }
 }))
 

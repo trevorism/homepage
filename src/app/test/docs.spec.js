@@ -52,6 +52,11 @@ describe('docs', () => {
     expect(neighborsOf(docs.at(-1)).next).toBeUndefined()
   })
 
+  it('serves a Markdown copy of each page at its path plus .md', () => {
+    expect(docs[0].markdownPath).toBe('/docs.md')
+    expect(docs.find((doc) => doc.slug === 'auth').markdownPath).toBe('/docs/auth.md')
+  })
+
   it('points the edit link at the page source on GitHub', () => {
     const auth = docs.find((doc) => doc.slug === 'auth')
     expect(auth.editUrl).toBe('https://github.com/trevorism/homepage/blob/master/src/app/src/content/docs/auth.md')

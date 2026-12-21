@@ -49,6 +49,19 @@ class PageResolverTest {
     }
 
     @Test
+    void testMarkdownCopiesResolveBesideTheirPages() {
+        assert pageResolver.markdownCopy("/docs.md").path.endsWith("test-pages/docs.md")
+        assert pageResolver.markdownCopy("/docs/auth.md").path.endsWith("test-pages/docs/auth.md")
+    }
+
+    @Test
+    void testOnlyExistingMarkdownCopiesWithPagePathsResolve() {
+        ["/docs/missing.md", "/docs/Auth.md", "/docs/../docs.md", "/docs/auth.html", "/docs/auth", "/.md"].each {
+            assert !pageResolver.markdownCopy(it), it
+        }
+    }
+
+    @Test
     void testOptionalRouteParametersMatchWithAndWithoutAValue() {
         def pattern = PageResolver.toPattern("/change/:guid?")
         assert "/change" ==~ pattern

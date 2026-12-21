@@ -7,6 +7,7 @@ Feature: Pages crawlers can read
     Then the response status is 200
     And the page has a heading readable without JavaScript
     And the page is canonical at "https://www.trevorism.com/"
+    And the page describes itself with structured data
 
   Scenario: A crawler reads the architecture
     Given the application is alive
@@ -28,6 +29,7 @@ Feature: Pages crawlers can read
     Then the response status is 200
     And the page has a heading readable without JavaScript
     And the page is canonical at "https://www.trevorism.com/docs/auth"
+    And the page describes itself with structured data
 
   Scenario: Unknown pages are not found
     Given the application is alive
@@ -81,3 +83,20 @@ Feature: Pages crawlers can read
     And the page contains "<loc>https://www.trevorism.com/pricing</loc>"
     And the page contains "<loc>https://www.trevorism.com/work-with-us</loc>"
     And the page does not contain "<loc>https://www.trevorism.com/ai</loc>"
+
+  Scenario: AI assistants find the docs through llms.txt
+    Given the application is alive
+    When a crawler requests "/llms.txt"
+    Then the response status is 200
+    And the page contains "https://www.trevorism.com/docs/auth.md"
+
+  Scenario: A docs page has a Markdown copy
+    Given the application is alive
+    When a crawler requests "/docs/auth.md"
+    Then the response status is 200
+    And the response is UTF-8 Markdown
+
+  Scenario: The docs search index is published
+    Given the application is alive
+    When a crawler requests "/pagefind/pagefind.js"
+    Then the response status is 200

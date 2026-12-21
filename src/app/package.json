@@ -37,6 +37,7 @@
     "eslint-plugin-vue": "^10.13.0",
     "jsdom": "^31.3.0",
     "markdown-it-anchor": "^10.1.0",
+    "pagefind": "^1.6.0",
     "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5",
     "unplugin-vue-markdown": "^32.1.1",
