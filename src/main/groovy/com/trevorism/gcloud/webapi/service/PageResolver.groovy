@@ -20,6 +20,7 @@ class PageResolver {
     static final String REDIRECTS = "_redirects.json"
 
     private static final Pattern PRERENDERED_PATH = ~/^(\/[a-z0-9]+(-[a-z0-9]+)*)+$/
+    private static final Pattern MARKDOWN_COPY_PATH = ~/^(\/[a-z0-9]+(-[a-z0-9]+)*)+\.md$/
 
     private final ResourceResolver resourceResolver
     private final String pagesRoot
@@ -51,6 +52,10 @@ class PageResolver {
             return new ResolvedPage(HttpStatus.OK, find(APP_SHELL))
         }
         return new ResolvedPage(HttpStatus.NOT_FOUND, find(NOT_FOUND_PAGE))
+    }
+
+    URL markdownCopy(String path) {
+        return path ==~ MARKDOWN_COPY_PATH ? find(path.substring(1)) : null
     }
 
     static Pattern toPattern(String routePath) {

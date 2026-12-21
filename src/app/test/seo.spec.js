@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { escapeHtml, headTags, noindexHeadTags, pageFile, sitemap } from '../src/seo.js'
+import { escapeHtml, headTags, noindexHeadTags, pageFile, sitemap, structuredData } from '../src/seo.js'
 
 const docs = { path: '/docs', meta: { title: 'Docs & "APIs"', description: 'Read <this>' } }
 
@@ -39,5 +39,54 @@ describe('seo', () => {
     const xml = sitemap([{ path: '/docs/auth', meta: { updated: '2026-12-18' } }, { path: '/' }])
     expect(xml).toContain('<url><loc>https://www.trevorism.com/docs/auth</loc><lastmod>2026-12-18</lastmod></url>')
     expect(xml).toContain('<url><loc>https://www.trevorism.com/</loc></url>')
+  })
+
+  const authDoc = {
+    path: '/docs/auth',
+    meta: {
+      title: 'Auth | Trevorism Docs',
+      description: 'Sign users in',
+      updated: '2026-12-20',
+      schemaType: 'TechArticle',
+      headline: 'Add sign-in </script> to your app',
+      markdownPath: '/docs/auth.md'
+    }
+  }
+
+  it('describes the home page as the site and its publisher', () => {
+    const types = structuredData({ path: '/', meta: {} })['@graph'].map((node) => node['@type'])
+    expect(types).toEqual(['WebSite', 'Organization'])
+  })
+
+  it('describes a docs page as a dated article under the docs breadcrumb', () => {
+    const [article, breadcrumbs] = structuredData(authDoc)['@graph']
+    expect(article).toMatchObject({
+      '@type': 'TechArticle',
+      headline: 'Add sign-in </script> to your app',
+      url: 'https://www.trevorism.com/docs/auth',
+      dateModified: '2026-12-20',
+      publisher: { name: 'Trevorism LLC' }
+    })
+    expect(breadcrumbs.itemListElement.map((item) => item.item)).toEqual([
+      'https://www.trevorism.com/docs',
+      'https://www.trevorism.com/docs/auth'
+    ])
+  })
+
+  it('gives pages without a schema type no structured data', () => {
+    expect(structuredData(docs)).toBeNull()
+    expect(headTags(docs)).not.toContain('application/ld+json')
+  })
+
+  it('embeds the structured data without letting it close its script tag', () => {
+    const head = headTags(authDoc)
+    const json = head.match(/<script type="application\/ld\+json">(.*)<\/script>/)[1]
+    expect(json).not.toContain('<')
+    expect(JSON.parse(json)['@graph'][0].headline).toBe('Add sign-in </script> to your app')
+  })
+
+  it('points docs pages at their Markdown copy', () => {
+    expect(headTags(authDoc)).toContain('<link rel="alternate" type="text/markdown" href="https://www.trevorism.com/docs/auth.md">')
+    expect(headTags(docs)).not.toContain('text/markdown')
   })
 })

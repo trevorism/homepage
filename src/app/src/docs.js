@@ -10,10 +10,12 @@ function slugOf(file) {
 function toDoc([file, module]) {
   const { default: component, ...frontmatter } = module
   const slug = slugOf(file)
+  const path = slug === 'index' ? '/docs' : `/docs/${slug}`
   return {
     ...frontmatter,
     slug,
-    path: slug === 'index' ? '/docs' : `/docs/${slug}`,
+    path,
+    markdownPath: `${path}.md`,
     editUrl: `${SOURCE_BASE}${CONTENT_FOLDER}${slug}.md`,
     component
   }

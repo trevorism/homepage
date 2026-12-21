@@ -19,6 +19,9 @@ class NotFoundRouteController {
 
     @Error(status = HttpStatus.NOT_FOUND, global = true)
     HttpResponse forward(HttpRequest request) {
+        if (isRead(request) && request.path.endsWith(".md")) {
+            return markdownCopy(request.path)
+        }
         if (!isPageRequest(request)) {
             return HttpResponse.notFound()
         }
@@ -32,8 +35,17 @@ class NotFoundRouteController {
         return HttpResponse.status(page.status).body(new StreamedFile(page.document))
     }
 
+    private HttpResponse markdownCopy(String path) {
+        URL copy = pageResolver.markdownCopy(path)
+        return copy ? HttpResponse.ok(new StreamedFile(copy)) : HttpResponse.notFound()
+    }
+
+    private static boolean isRead(HttpRequest<?> request) {
+        return request.method in [HttpMethod.GET, HttpMethod.HEAD]
+    }
+
     private static boolean isPageRequest(HttpRequest<?> request) {
-        if (!(request.method in [HttpMethod.GET, HttpMethod.HEAD])) {
+        if (!isRead(request)) {
             return false
         }
         String path = request.path

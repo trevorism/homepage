@@ -4,7 +4,7 @@
     <header class="docs-header bg-slate-900 text-white">
       <div class="container mx-auto px-6 py-8 sm:py-10">
         <p class="mb-2 text-xs font-semibold uppercase tracking-widest text-sky-300 sm:text-sm">Docs · {{ doc.section }}</p>
-        <h1 class="max-w-4xl text-3xl font-bold leading-tight sm:text-4xl">{{ doc.title }}</h1>
+        <h1 class="max-w-4xl text-3xl font-bold leading-tight sm:text-4xl" data-pagefind-meta="title">{{ doc.title }}</h1>
       </div>
     </header>
     <div class="container mx-auto flex flex-col gap-6 px-6 py-8 lg:flex-row lg:gap-10 lg:py-10">
@@ -19,6 +19,7 @@
           <span aria-hidden="true">{{ menuOpen ? '−' : '+' }}</span>
         </button>
         <nav class="docs-nav mt-4 lg:sticky lg:top-4 lg:mt-0 lg:block" :class="menuOpen ? 'block' : 'hidden'" aria-label="Docs">
+          <DocsSearch />
           <div v-for="section in docSections" :key="section.name" class="mb-6">
             <p class="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">{{ section.name }}</p>
             <ul>
@@ -33,7 +34,7 @@
       </div>
 
       <main class="min-w-0 flex-1">
-        <article ref="article" class="docs-article prose prose-slate max-w-none" @click="followInternalLink">
+        <article ref="article" class="docs-article prose prose-slate max-w-none" data-pagefind-body @click="followInternalLink">
           <component :is="doc.component" />
         </article>
 
@@ -77,6 +78,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import HeaderBar from '@trevorism/ui-header-bar'
+import DocsSearch from './DocsSearch.vue'
 import { docSections, neighborsOf } from '../docs.js'
 
 const props = defineProps({
