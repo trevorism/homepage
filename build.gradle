@@ -66,7 +66,7 @@ dependencies {
     implementation 'com.trevorism:http-utils:2.3.0'
     implementation 'com.trevorism:datastore-client:4.2.1'
     implementation 'com.trevorism:reactions-client:0.6.0'
-    implementation 'com.google.code.gson:gson:2.14.0'
+    implementation 'com.google.code.gson:gson:2.15.0'
 
     testImplementation 'com.trevorism:test-result-events:0.3.0'
     acceptanceImplementation 'io.cucumber:cucumber-groovy:6.10.4'
