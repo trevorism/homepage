@@ -1,5 +1,5 @@
 runtime: java25
-entrypoint: java -jar homepage-all.jar
+entrypoint: java -XX:TieredStopAtLevel=1 -XX:AOTCache=app.aot -jar homepage-all.jar
 
 automatic_scaling:
   max_concurrent_requests: 20
