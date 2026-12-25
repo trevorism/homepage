@@ -6,6 +6,7 @@ import com.trevorism.gcloud.webapi.model.User
 import com.trevorism.gcloud.webapi.service.UserSessionService
 import com.trevorism.secure.Roles
 import com.trevorism.secure.Secure
+import groovy.transform.TypeChecked
 import io.micronaut.http.MediaType
 import io.micronaut.http.annotation.Body
 import io.micronaut.http.annotation.Controller
@@ -16,6 +17,7 @@ import io.swagger.v3.oas.annotations.tags.Tag
 import jakarta.inject.Inject
 import org.apache.hc.client5.http.HttpResponseException
 
+@TypeChecked
 @Controller("/api/user")
 class UserController {
 

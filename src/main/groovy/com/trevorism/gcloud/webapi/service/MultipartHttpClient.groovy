@@ -5,6 +5,7 @@ import com.trevorism.http.util.CleanUrl
 import com.trevorism.http.util.HeadersHttpClientResponseHandler
 import com.trevorism.http.util.InvalidRequestException
 import com.trevorism.https.token.ObtainTokenStrategy
+import groovy.transform.TypeChecked
 import org.apache.hc.client5.http.HttpResponseException
 import org.apache.hc.client5.http.classic.methods.*
 import org.apache.hc.client5.http.entity.mime.MultipartEntityBuilder
@@ -13,6 +14,7 @@ import org.apache.hc.client5.http.impl.classic.HttpClients
 import org.apache.hc.core5.http.ContentType
 import org.apache.hc.core5.http.HttpEntity
 
+@TypeChecked
 class MultipartHttpClient {
 
     protected CloseableHttpClient httpClient = HttpClients.createDefault()
