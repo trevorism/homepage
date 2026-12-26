@@ -10,6 +10,7 @@ import io.micronaut.http.HttpStatus
 import io.micronaut.http.MediaType
 import io.micronaut.http.annotation.Body
 import io.micronaut.http.annotation.Controller
+import io.micronaut.http.annotation.Delete
 import io.micronaut.http.annotation.Get
 import io.micronaut.http.annotation.Post
 import io.micronaut.http.exceptions.HttpStatusException
@@ -64,6 +65,17 @@ class SubscribedTenantController {
     Map getSubscription() {
         return proxy("Unable to read the subscription") {
             String json = secureHttpClient.get("$BASE_URL/subscribedtenant/subscription")
+            return json ? gson.fromJson(json, Map) : [:]
+        }
+    }
+
+    @Tag(name = "Tenant Request Operations")
+    @Operation(summary = "Cancel the caller's unpaid tenant request **Secure")
+    @Secure(Roles.USER)
+    @Delete(value = "/{requestId}", produces = MediaType.APPLICATION_JSON)
+    Map cancelRequest(String requestId) {
+        return proxy("Unable to cancel the tenant request") {
+            String json = secureHttpClient.delete("$BASE_URL/subscribedtenant/${requestId}")
             return json ? gson.fromJson(json, Map) : [:]
         }
     }

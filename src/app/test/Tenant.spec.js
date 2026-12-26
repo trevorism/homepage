@@ -51,6 +51,7 @@ describe('Tenant.vue', () => {
     setLocation('')
     vi.spyOn(axios, 'get').mockResolvedValue({ data: {} })
     vi.spyOn(axios, 'post').mockResolvedValue({ data: {} })
+    vi.spyOn(axios, 'delete').mockResolvedValue({ data: {} })
   })
 
   afterEach(() => {
@@ -325,6 +326,51 @@ describe('Tenant.vue', () => {
 
     expect(axios.post).not.toHaveBeenCalled()
     expect(wrapper.text()).toContain('Continue to payment')
+  })
+
+  it('releases a reserved name and hands back the details form', async () => {
+    mockGets(
+      { data: { id: 'req-1', name: 'Acme', domain: 'acme.com', status: 'PENDING_PAYMENT' } },
+      { data: { provider: 'STRIPE', state: 'INACTIVE' } }
+    )
+
+    const wrapper = mountTenant()
+    await flushPromises()
+    await wrapper.vm.cancelReservation()
+    await flushPromises()
+
+    expect(axios.delete).toHaveBeenCalledWith('api/subscribedtenant/req-1')
+    expect(wrapper.findAll('input')).toHaveLength(2)
+    expect(wrapper.text()).not.toContain('is reserved and waiting for payment')
+  })
+
+  it('keeps the reservation visible when releasing it fails', async () => {
+    mockGets(
+      { data: { id: 'req-1', name: 'Acme', domain: 'acme.com', status: 'PENDING_PAYMENT' } },
+      { data: { provider: 'STRIPE', state: 'INACTIVE' } }
+    )
+    axios.delete.mockRejectedValue({ response: { data: { message: 'Remove tenant guid-1 first' } } })
+
+    const wrapper = mountTenant()
+    await flushPromises()
+    await wrapper.vm.cancelReservation()
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('Remove tenant guid-1 first')
+    expect(wrapper.text()).toContain('is reserved and waiting for payment')
+  })
+
+  it('offers no release once the subscription is paying for the name', async () => {
+    mockGets(
+      { data: { id: 'req-1', name: 'Acme', domain: 'acme.com', status: 'PENDING_PAYMENT' } },
+      { data: { provider: 'STRIPE', state: 'ACTIVE' } }
+    )
+    axios.post.mockResolvedValue({ data: { id: 'req-1', name: 'Acme', status: 'PENDING_PAYMENT' } })
+
+    const wrapper = mountTenant()
+    await flushPromises()
+
+    expect(wrapper.text()).not.toContain('Release this name')
   })
 
   it('finishes setup automatically when a pending request has already been paid', async () => {
