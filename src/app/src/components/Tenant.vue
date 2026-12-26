@@ -80,6 +80,16 @@
           <va-button v-else color="primary" :disabled="busy" @click="startCheckout">
             <VaInnerLoading :loading="busy"> Continue to payment &mdash; {{ monthlyPrice }} </VaInnerLoading>
           </va-button>
+          <va-button
+            v-if="!subscriptionActive"
+            preset="secondary"
+            color="danger"
+            class="ml-2"
+            :disabled="busy"
+            @click="cancelReservation"
+          >
+            Release this name
+          </va-button>
         </div>
 
         <div v-if="errorMessage.length > 0" class="text-left text-red-600 mt-2">{{ errorMessage }}</div>
@@ -245,6 +255,22 @@ export default {
         this.stage = this.stageForRequest()
       } catch (error) {
         this.errorMessage = this.describeError(error, 'We could not set up your tenant yet. Please try again shortly.')
+      } finally {
+        this.busy = false
+      }
+    },
+    async cancelReservation() {
+      this.busy = true
+      this.errorMessage = ''
+      this.successMessage = ''
+
+      try {
+        await axios.delete(`api/subscribedtenant/${this.request.id}`)
+        this.request = null
+        this.draft = { name: '', domain: '' }
+        this.stage = 'details'
+      } catch (error) {
+        this.errorMessage = this.describeError(error, 'Unable to release this name. Please try again.')
       } finally {
         this.busy = false
       }

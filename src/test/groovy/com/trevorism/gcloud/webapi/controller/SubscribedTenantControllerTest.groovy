@@ -14,6 +14,7 @@ class SubscribedTenantControllerTest {
     private Gson gson = new Gson()
     private List<Map> posts = []
     private List<String> gets = []
+    private List<String> deletes = []
 
     @Test
     void testRequestTenantForwardsTheInputToTheTenantService() {
@@ -79,6 +80,23 @@ class SubscribedTenantControllerTest {
 
         assert result.tenantGuid == "guid-1"
         assert posts[0].url == "https://tenant.auth.trevorism.com/subscribedtenant/req-1/tenant"
+    }
+
+    @Test
+    void testCancelRequestDeletesAgainstTheTenantService() {
+        SubscribedTenantController controller = controllerWith('{"id":"req-1","name":"Acme"}')
+
+        Map result = controller.cancelRequest("req-1")
+
+        assert result.name == "Acme"
+        assert deletes[0] == "https://tenant.auth.trevorism.com/subscribedtenant/req-1"
+    }
+
+    @Test
+    void testCancelRequestReturnsAnEmptyMapWhenThereIsNoContent() {
+        SubscribedTenantController controller = controllerWith("")
+
+        assert controller.cancelRequest("req-1") == [:]
     }
 
     @Test
@@ -242,12 +260,16 @@ class SubscribedTenantControllerTest {
     private SubscribedTenantController controllerWith(String response) {
         SubscribedTenantController controller = new SubscribedTenantController()
         controller.secureHttpClient = [
-                get : { String url ->
+                get   : { String url ->
                     gets << url
                     return response
                 },
-                post: { String url, String body ->
+                post  : { String url, String body ->
                     posts << [url: url, body: body]
+                    return response
+                },
+                delete: { String url ->
+                    deletes << url
                     return response
                 }
         ] as SecureHttpClient
